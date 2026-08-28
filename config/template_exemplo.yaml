@@ -1,0 +1,50 @@
+# Um "tipo de post" (lista numerada). Copie este arquivo para criar novos temas.
+# O sistema gera VÁRIAS versões diferentes sobre o mesmo tema.
+
+nome: "exemplo"
+
+# Tema central (o assunto de todas as versões).
+tema: "táticas de manipulação e psicologia"
+
+# Contexto/estilo de escrita para a IA (tom, público, língua).
+contexto: >
+  Posts para TikTok sobre psicologia e comportamento. Tom sério e instigante,
+  português do Brasil. Cada versão traz uma lista diferente de táticas/insights,
+  com itens curtos e diretos.
+
+# Pasta com as imagens de fundo desse estilo visual. Procurada em styles/ e depois
+# no banco de imagens. Liste as disponíveis com: python -m src.selector
+# Aceita uma lista para misturar estilos: ["pinterest-anime", "pinterest-psicologia"]
+estilo: "teste"
+
+# (Opcional) Slides de referência para a IA se basear no assunto/estilo.
+# Coloque as imagens em references/<referencia>/ (ou use /clonar-post <link>).
+referencia: "exemplo"
+
+# (Opcional, preenchido pelo /clonar-post) De onde veio a referência.
+# origem:
+#   url: "https://www.tiktok.com/@fulano/photo/7412345678"
+#   autor: "fulano"
+
+# Quantas versões diferentes gerar por execução.
+replicas: 3
+
+# Quantidade de ITENS numerados por post (min-max). Total de slides = itens + 2
+# (capa + itens + CTA).
+slides:
+  min: 5
+  max: 7
+
+# Hashtags fixas (a IA pode acrescentar mais).
+hashtags_base: ["#psicologia", "#manipulacao", "#mente", "#fyp"]
+
+# Pool de CTAs para o último slide (um por post, alternando).
+ctas:
+  - "Segue pra mais conteúdos assim"
+  - "Salva pra não esquecer"
+  - "Me segue se curte psicologia"
+
+# Música pré-selecionada (lembrete: adicionar no app ao publicar).
+musica: "trend_lofi_01"
+
+idioma: "pt-BR"

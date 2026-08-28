@@ -1,0 +1,42 @@
+# Sons usados nos posts. REGRA: só faixas que estão em Favoritos no TikTok.
+#
+# Por que existe: o painel "Adicionar som" do TikTok Studio tem uma aba
+# Favoritos com as faixas aprovadas. Quem sobe o post não escolhe música — só
+# executa esta lista. O nome aqui precisa bater com o que aparece na aba
+# Favoritos, porque a busca é feita por esse texto.
+#
+# Como aplicar: o som entra ANTES de agendar (depois não dá mais para trocar).
+# No painel, clique no botão "Use" da faixa; clicar na linha só toca a prévia.
+
+ativo: true
+
+# A rotação anda pelo campo `ordem_fila` do meta.json:
+#   indice = (ordem_fila - 1) % len(rotacao)
+# Assim cinco posts seguidos nunca repetem a mesma faixa.
+rotacao:
+  - nome: "Aleph"
+    autor: "Gesaffelstein"
+    duracao: "01:00"
+  - nome: "Mysterious and sad BGM"
+    autor: "S and N"
+    duracao: "05:54"
+  - nome: "Polozhenie - Izzamuzzic Remix"
+    autor: "Скриптонит"
+    duracao: "01:00"
+  - nome: "kurayami no naka - Super Slowed"
+    autor: "DJ UNIVXRSEL"
+    duracao: "01:00"
+
+# A ordem acima não é arbitrária: com ela o post 02 cai em "Mysterious and sad
+# BGM", que foi o som escolhido e já aplicado nele. Mexer na ordem desalinha os
+# posts já agendados.
+
+# Exceções por post, quando a faixa da referência original importa mais que a
+# rotação. Chave = ordem_fila.
+overrides:
+  # 1: "liquid smooth - militantangel.exe"   # faixa da referência de ler-pessoas,
+                                             # mas só 00:16 para 7 slides
+
+# Faixas curtas (menos de 30s) repetem várias vezes num carrossel de 7 slides.
+# Se o post tiver muitos slides, prefira as de 1 minuto ou mais.
+aviso_faixa_curta_segundos: 30

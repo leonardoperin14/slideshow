@@ -1,0 +1,32 @@
+# Clonado de um post do TikTok (formato copiado, texto e imagens próprios).
+nome: "psicologia-sono"
+tema: "fatos de psicologia sobre o sono e o que os hábitos de dormir revelam"
+contexto: >
+  Posts para TikTok sobre psicologia do sono. Cada item segue o formato condicional
+  da referência: se você faz X ao dormir, isso diz Y sobre você. Frases curtas,
+  segunda pessoa, tom de revelação. Português do Brasil.
+
+estilo: "pinteres-arte-vitoriana"
+
+referencia: "tiktok-donwuin0-7660338464029707551"
+origem:
+  url: "https://www.tiktok.com/@donwuin0/photo/7660338464029707551"
+  autor: "donwuin0"
+
+# A referência original terminava no último item, mas aqui o post fecha na
+# oferta (quiz do link da bio) — é o que faz o ICP clicar.
+usar_cta: true
+oferta: true
+isca_penultimo: true
+
+replicas: 3
+slides:
+  min: 7
+  max: 7
+
+hashtags_base: ["#psicologia", "#sono", "#fatosdepsicologia", "#mente", "#fyp"]
+ctas: []
+
+# Original usava "original sound - shadulio". Escolha um som noturno/calmo no app.
+musica: "som noturno calmo (escolher no app)"
+idioma: "pt-BR"

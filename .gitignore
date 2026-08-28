@@ -1,0 +1,42 @@
+# Segredos — nunca versionar
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Banco de imagens e estilos visuais (suas fotos, não entram no git)
+banco de imagems/**
+!banco de imagems/.gitkeep
+styles/**
+!styles/.gitkeep
+
+# Referências baixadas (slides de terceiros)
+references/**
+!references/.gitkeep
+
+# Posts gerados, fila, agenda e export
+output/**
+!output/.gitkeep
+
+# Slides soltos na raiz (prints manuais)
+/slide*.PNG
+/slide*.png
+/slide*.jpg
+
+# Miniaturas geradas pelo src.thumbs
+**/_thumbs/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/

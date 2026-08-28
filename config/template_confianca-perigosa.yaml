@@ -1,0 +1,37 @@
+# Clonado de um post do @dark_psychology_arts (formato, não texto).
+# Referência: capa "How to become dangerously confident" + 4 itens no imperativo.
+
+nome: "confianca-perigosa"
+
+tema: "postura, presença e confiança que impõem respeito sem esforço"
+
+contexto: >
+  Posts para TikTok sobre presença e confiança. Tom de instrução seca, quase
+  ordem, falando direto com "você". Cada item é uma regra de comportamento
+  curta, do tipo que a pessoa consegue aplicar na próxima conversa. Sem
+  motivação genérica e sem autoajuda fofa. Português do Brasil.
+
+estilo: ["leonardoai-red-eldritch", "pinteres-arte-vitoriana", "pinterest-pessoas-misteriosas"]
+
+referencia: "tiktok-dark-psychology-arts-7607793671169232160"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7607793671169232160"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+# Mesma contagem da referência: 4 itens.
+slides:
+  min: 4
+  max: 4
+
+hashtags_base: ["#confianca", "#psicologia", "#presenca", "#mentalidade", "#fyp"]
+
+oferta: true
+isca_penultimo: true
+ctas: []
+
+musica: "original sound - snk.nobody"
+
+idioma: "pt-BR"

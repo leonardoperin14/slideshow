@@ -1,0 +1,25 @@
+# Tipo de post: manipulação/psicologia (baseado nos slides de references/manipulacao/).
+nome: "manipulacao"
+tema: "táticas de manipulação e persuasão que as pessoas usam sem você perceber"
+contexto: >
+  Posts para TikTok sobre psicologia e comportamento. Tom sério e instigante,
+  português do Brasil, com enfoque em CONSCIÊNCIA/defesa (ajudar a pessoa a
+  reconhecer e se proteger). Itens curtos e diretos.
+
+# Pasta(s) do banco de imagens. Veja as opções com: python -m src.selector
+estilo: ["pinterest-psicologia", "pinterest-pessoas-misteriosas"]
+
+referencia: "manipulacao"
+replicas: 3
+slides:
+  min: 5
+  max: 6
+hashtags_base: ["#psicologia", "#manipulacao", "#mente", "#fyp"]
+
+# O CTA final vem de config/oferta.yaml (quiz do link da bio) e a isca entra no
+# penúltimo slide. Pra desligar num tema específico: `oferta: false`.
+oferta: true
+isca_penultimo: true
+ctas: []   # ignorado enquanto a oferta estiver ativa
+musica: "trend_lofi_01"
+idioma: "pt-BR"

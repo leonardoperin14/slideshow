@@ -1,0 +1,38 @@
+# Clonado de um post do @dark_psychology_arts (formato, não texto).
+# Referência: capa "5 Signs Someone Is Secretly Intimidated by You" + 5 itens
+# em dois blocos (o sinal, linha em branco, o que ele significa).
+
+nome: "sinais-intimidado"
+
+tema: "sinais que revelam o que as pessoas sentem por você e escondem"
+
+contexto: >
+  Posts para TikTok sobre sinais sociais. Cada item começa com o comportamento
+  observável (a pessoa faz X), linha em branco, e depois uma frase curta
+  dizendo o que aquilo denuncia. Tom de revelação calma, terceira pessoa para
+  descrever o outro e "você" como alvo. Português do Brasil.
+
+estilo: ["leonardoai-red-eldritch", "pinteres-arte-vitoriana", "pinterest-pessoas-misteriosas"]
+
+referencia: "tiktok-dark-psychology-arts-7613063381158874400"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7613063381158874400"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+# Mesma contagem da referência: 5 itens.
+slides:
+  min: 5
+  max: 5
+
+hashtags_base: ["#psicologia", "#comportamento", "#sinais", "#relacoes", "#fyp"]
+
+oferta: true
+isca_penultimo: true
+ctas: []
+
+musica: "Old Doll - Bluerra-sai"
+
+idioma: "pt-BR"

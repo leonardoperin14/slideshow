@@ -1,0 +1,53 @@
+# Oferta central do perfil: o que TODO post precisa vender.
+#
+# O objetivo de cada post não é seguidor, é CLIQUE NO LINK DA BIO.
+# Fluxo: post (slideshow) -> link da bio -> quiz "Você é manipulável?" ->
+# resultado + livro/curso de psicologia e manipulação.
+#
+# Quem usa este arquivo:
+#   - src/generate.py  -> injeta o CTA no último slide, a isca no penúltimo e
+#                         a linha de fecho na legenda.
+#   - /gerar-posts e /clonar-post -> regras de escrita do CTA.
+# Para desligar num template específico: `oferta: false` no template_<tema>.yaml.
+
+ativo: true
+
+nome: "quiz-manipulavel"
+promessa: "descobrir o quanto você é manipulável"
+# O TikTok não deixa link clicável na legenda, então nos slides sempre se fala
+# em "link da bio". A url fica aqui só como registro do destino.
+url: ""
+
+# ---------------------------------------------------------------------------
+# CTA do ÚLTIMO slide. O sistema escolhe um por post (rotaciona).
+# Regras: sem aspas, travessão, reticências ou emoji (a fonte não renderiza).
+# Sempre: promessa do quiz + onde clicar + baixo custo (2 minutos, 6 perguntas).
+# ---------------------------------------------------------------------------
+ctas:
+  - "Faz o teste do link da bio e descubra o quanto você é manipulável"
+  - "O teste no link da bio mostra em qual desses você mais cai"
+  - "Link da bio: 2 minutos pra saber se você é alvo fácil"
+  - "Descubra seu nível de vulnerabilidade no teste do link da bio"
+  - "Antes que usem isso com você, faz o teste do link da bio"
+  - "6 perguntas no link da bio revelam o quanto te manipulam"
+
+# ---------------------------------------------------------------------------
+# ISCA do PENÚLTIMO slide: uma frase curta colada no último item, que cria a
+# pergunta que só o quiz responde. Nunca repete a frase do CTA final.
+# ---------------------------------------------------------------------------
+iscas:
+  - "Qual desses funciona com você, o teste da bio responde."
+  - "Tem um sinal que quase ninguém enxerga em si mesmo."
+  - "A maioria só percebe depois que já caiu."
+  - "Você reconhece nos outros, mas e em você."
+  - "Existe um perfil que atrai esse tipo de gente."
+  - "O seu ponto fraco não é o mesmo que o meu."
+
+# ---------------------------------------------------------------------------
+# Linha de fecho da LEGENDA (entra antes das hashtags). Aqui pode emoji.
+# ---------------------------------------------------------------------------
+legenda_ctas:
+  - "Teste rápido no link da bio: descubra o quanto você é manipulável."
+  - "Link da bio: 2 minutos pra ver o seu nível de vulnerabilidade."
+  - "Faz o teste da bio e vê em qual dessas táticas você mais cai."
+  - "O teste do link da bio diz se você é alvo fácil ou não."

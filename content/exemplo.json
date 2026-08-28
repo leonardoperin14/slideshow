@@ -1,0 +1,33 @@
+{
+  "posts": [
+    {
+      "title": "5 sinais de que a conversa nao e o que parece",
+      "points": [
+        "A pessoa muda o assunto sempre que voce pede um exemplo concreto.",
+        "Elogio vem misturado com uma cobranca que voce nao pediu.",
+        "Ela resume o que voce disse de um jeito que te deixa na defesa.",
+        "Aparece urgencia do nada para voce decidir sem pensar.",
+        "Quem discorda some da historia, como se nunca tivesse existido."
+      ],
+      "isca": "Tem um desses que funciona melhor com voce.",
+      "cta": "Faz o teste do link da bio e descubra o quanto voce e manipulavel",
+      "caption": "Se algum item te soou familiar, nao era paranoia.",
+      "cta_legenda": "Teste rapido no link da bio: descubra o quanto voce e manipulavel.",
+      "hashtags": ["#psicologia", "#manipulacao", "#mente", "#fyp"]
+    },
+    {
+      "title": "4 frases que desarmam a sua resposta",
+      "points": [
+        "Voce esta exagerando, dito no tom de quem ja encerrou o assunto.",
+        "Eu so estava brincando, depois de uma frase que doeu.",
+        "Ninguem mais aguentaria isso, dito como se fosse cuidado.",
+        "Depois de tudo que eu fiz por voce, como se amor fosse fatura."
+      ],
+      "isca": "Uma dessas te desmonta mais que as outras.",
+      "cta": "O teste no link da bio mostra em qual dessas voce mais cai",
+      "caption": "Frase pronta nao e argumento. E atalho para voce duvidar de si.",
+      "cta_legenda": "Link da bio: 2 minutos pra ver o seu nivel de vulnerabilidade.",
+      "hashtags": ["#psicologia", "#manipulacao", "#autoestima", "#fyp"]
+    }
+  ]
+}

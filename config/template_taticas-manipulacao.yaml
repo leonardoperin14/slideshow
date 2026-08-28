@@ -1,0 +1,38 @@
+# Clonado de um post do @dark_psychology_arts (formato, não texto).
+# Referência: capa "5 Very Dangerous Manipulation tactics" + 5 itens no imperativo.
+
+nome: "taticas-manipulacao"
+
+tema: "táticas de manipulação e persuasão que as pessoas usam sem você notar"
+
+contexto: >
+  Posts para TikTok sobre psicologia da persuasão. Tom provocativo e direto,
+  fala com "você", cada item é uma tática nomeada em uma ou duas frases. O
+  ângulo é de quem revela o mecanismo para a pessoa reconhecer quando usam com
+  ela. Nada de técnica de abuso ou coerção, só os mecanismos clássicos de
+  influência social. Português do Brasil, frases curtas.
+
+estilo: ["leonardoai-red-eldritch", "pinteres-arte-vitoriana", "pinterest-pessoas-misteriosas"]
+
+referencia: "tiktok-dark-psychology-arts-7609065675629284640"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7609065675629284640"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+# Mesma contagem da referência: 5 itens.
+slides:
+  min: 5
+  max: 5
+
+hashtags_base: ["#psicologia", "#manipulacao", "#persuasao", "#darkpsychology", "#fyp"]
+
+oferta: true
+isca_penultimo: true
+ctas: []
+
+musica: "original sound - cmerh"
+
+idioma: "pt-BR"

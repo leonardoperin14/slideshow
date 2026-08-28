@@ -1,0 +1,38 @@
+# Clonado de um post do @dark_psychology_arts (formato, não texto).
+# Referência: capa "Psychological tactics lawyers use" + 4 itens em dois blocos
+# (nome da tática, linha em branco, explicação em duas frases).
+
+nome: "taticas-advogados"
+
+tema: "táticas psicológicas que profissionais usam para conduzir uma conversa"
+
+contexto: >
+  Posts para TikTok sobre persuasão profissional. Formato diferente dos outros:
+  cada item tem o NOME da tática numa linha, e embaixo uma explicação de duas
+  frases curtas separadas por linha em branco. Tom analítico e frio, terceira
+  pessoa ao descrever o profissional e "você" ao aplicar. Português do Brasil.
+
+estilo: ["leonardoai-red-eldritch", "pinteres-arte-vitoriana", "pinterest-pessoas-misteriosas"]
+
+referencia: "tiktok-dark-psychology-arts-7615193037509053729"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7615193037509053729"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+# Mesma contagem da referência: 4 itens.
+slides:
+  min: 4
+  max: 4
+
+hashtags_base: ["#psicologia", "#persuasao", "#negociacao", "#comunicacao", "#fyp"]
+
+oferta: true
+isca_penultimo: true
+ctas: []
+
+musica: "original sound - gothic_vampire__"
+
+idioma: "pt-BR"

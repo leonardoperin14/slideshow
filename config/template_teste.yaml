@@ -1,0 +1,18 @@
+# Template só para teste do layout (usa styles/teste/, sem referências).
+nome: "teste_lista"
+tema: "táticas de persuasão"
+contexto: >
+  Posts de teste em português do Brasil, tom direto e curioso.
+estilo: "teste"
+# referencia: nome_da_pasta   # (opcional) references/<nome>/ com slides de exemplo
+replicas: 3
+slides:      # quantidade de ITENS numerados por post (min-max)
+  min: 4
+  max: 6
+hashtags_base: ["#persuasao", "#psicologia", "#fyp"]
+ctas:
+  - "Segue pra mais"
+  - "Salva esse post"
+  - "Comenta aqui embaixo"
+musica: "trend_lofi_01"
+idioma: "pt-BR"

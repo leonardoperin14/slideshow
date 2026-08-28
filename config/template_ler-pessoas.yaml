@@ -1,0 +1,37 @@
+# Clonado de um post do @dark_psychology_arts (formato, não texto).
+# Referência: capa sem número + 5 observações no formato "Quem faz X geralmente Y".
+
+nome: "ler-pessoas"
+
+tema: "ler pessoas rápido pelos sinais que elas dão sem perceber"
+
+contexto: >
+  Posts para TikTok sobre leitura de pessoas e comportamento. Tom seco e
+  observador, terceira pessoa (fala sobre "quem faz", "a pessoa que"), como se
+  estivesse revelando um padrão que a pessoa não consegue esconder. Frases
+  curtas, uma afirmação por slide, sem explicar demais. Português do Brasil.
+
+estilo: ["leonardoai-red-eldritch", "pinteres-arte-vitoriana", "pinterest-pessoas-misteriosas"]
+
+referencia: "tiktok-dark-psychology-arts-7609406094879804705"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7609406094879804705"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+# Mesma contagem da referência: 5 itens (capa + 5 itens + CTA = 7 slides).
+slides:
+  min: 5
+  max: 5
+
+hashtags_base: ["#psicologia", "#lerpessoas", "#comportamento", "#linguagemcorporal", "#fyp"]
+
+oferta: true
+isca_penultimo: true
+ctas: []
+
+musica: "liquid smooth - militantangel.exe"
+
+idioma: "pt-BR"

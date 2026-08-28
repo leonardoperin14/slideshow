@@ -1,0 +1,58 @@
+# Configuração global do pipeline.
+
+canvas:
+  width: 1080      # TikTok vertical
+  height: 1920
+
+fonts:
+  # "auto" resolve uma fonte do Windows automaticamente (Segoe UI / Arial).
+  # Ou aponte para um .ttf em assets/fonts/ (por papel: title/point/cta).
+  title: auto
+  point: auto
+  cta: auto
+
+text:
+  title_max_size: 96    # capa (título da lista)
+  title_min_size: 46
+  point_max_size: 84    # itens numerados
+  point_min_size: 40
+  cta_max_size: 88
+  cta_min_size: 42
+  margin: 90            # margem lateral do texto (px)
+  text_color: [255, 255, 255]
+  shadow_color: [0, 0, 0]   # cor da sombra/contorno
+
+ai:
+  enabled: true            # se false (ou sem ANTHROPIC_API_KEY), usa gerador offline
+  model: claude-opus-4-8   # ou claude-sonnet-5 para custo menor
+  max_tokens: 2000
+
+# Tratamento aplicado na imagem de fundo ANTES do texto. Serve pra tirar o
+# aspecto cru da foto sem tampar a imagem. Pode ser sobrescrito por template
+# (basta repetir o bloco `image_fx:` no config/template_<tema>.yaml).
+# Pra comparar valores: python -m src.preview <estilo>
+image_fx:
+  enabled: true
+  darken: 0.18           # escurecimento geral (0 a 1)
+  vignette: 0.65         # força da vinheta nas bordas (0 desliga)
+  vignette_size: 1.05    # >1 empurra a sombra pra fora; <1 fecha o círculo
+  vignette_feather: 2.0  # maior = transição mais suave, sombra mais concentrada na borda
+  noise: 20              # grão: desvio do ruído (0 desliga; 8 discreto, 24 pesado)
+  noise_amount: 0.60     # quanto do grão entra na mistura (0 a 1)
+  saturacao: 1.0         # <1 dessatura, >1 satura
+
+ingest:
+  # Backend padrão do /clonar-post. O TikTok responde com um desafio WAF em JS
+  # pra qualquer requisição direta, então quem resolve o carrossel é esta API
+  # pública (o link do post passa por um servidor de terceiros). Se ela sair do
+  # ar ou limitar, troque o endereço aqui ou use o modo navegador.
+  api_url: "https://www.tikwm.com/api/"
+
+paths:
+  styles: styles
+  # Banco de imagens: cada subpasta é um estilo visual e pode ser usada no campo
+  # `estilo` dos templates (ex.: estilo: "pinterest-anime"). O sistema procura
+  # primeiro em `styles/` e depois aqui.
+  image_bank: "banco de imagems"
+  output: output
+  references: references
