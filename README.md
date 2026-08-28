@@ -26,6 +26,10 @@ De propósito, o git **não** versiona:
 
 Copie `.env.example` para `.env` e coloque **as suas** chaves. Nunca commite o `.env`.
 
+Se uma chave aparecer em qualquer log, print, commit ou mensagem compartilhada,
+revogue-a no provedor e crie outra. O `.env` deste projeto é sempre local e não
+faz parte do pacote público.
+
 ## Instalação
 
 Python 3.12+ recomendado.
