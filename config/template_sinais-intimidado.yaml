@@ -30,7 +30,8 @@ slides:
 hashtags_base: ["#psicologia", "#comportamento", "#sinais", "#relacoes", "#fyp"]
 
 oferta: true
-isca_penultimo: true
+engagement_slide: true
+engagement_after: 2
 ctas: []
 
 musica: "Old Doll - Bluerra-sai"

@@ -16,10 +16,10 @@ slides:
   max: 6
 hashtags_base: ["#psicologia", "#manipulacao", "#mente", "#fyp"]
 
-# O CTA final vem de config/oferta.yaml (quiz do link da bio) e a isca entra no
-# penúltimo slide. Pra desligar num tema específico: `oferta: false`.
+# O CTA final vem da oferta do template. O slide 4 usa `engagement_hook`.
 oferta: true
-isca_penultimo: true
+engagement_slide: true
+engagement_after: 2
 ctas: []   # ignorado enquanto a oferta estiver ativa
 musica: "trend_lofi_01"
 idioma: "pt-BR"

@@ -1,0 +1,14 @@
+nome: "patrick-jane-teste"
+tema: "leitura de pessoas"
+contexto: >
+  Post de teste para carrossel vertical sobre observação e leitura de pessoas.
+  Tom instigante, direto e sóbrio, em português do Brasil.
+estilo: "patrick-jane-pinterest"
+replicas: 1
+slides: {min: 5, max: 5}
+oferta: false
+usar_cta: true
+capa: true
+hashtags_base: ["#PatrickJane", "#TheMentalist", "#psicologia"]
+musica: ""
+idioma: "pt-BR"

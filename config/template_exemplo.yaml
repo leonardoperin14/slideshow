@@ -29,16 +29,20 @@ referencia: "exemplo"
 # Quantas versões diferentes gerar por execução.
 replicas: 3
 
-# Quantidade de ITENS numerados por post (min-max). Total de slides = itens + 2
-# (capa + itens + CTA).
+# Quantidade de ITENS numerados por post (min-max). O roteiro novo é:
+# capa + 2 itens + hook de engajamento + itens restantes + CTA.
 slides:
   min: 5
   max: 7
 
+# O hook entra depois dos dois primeiros itens, portanto é sempre o slide 4.
+engagement_slide: true
+engagement_after: 2
+
 # Hashtags fixas (a IA pode acrescentar mais).
 hashtags_base: ["#psicologia", "#manipulacao", "#mente", "#fyp"]
 
-# Pool de CTAs para o último slide (um por post, alternando).
+# Pool de CTAs para o último slide quando não houver oferta ativa.
 ctas:
   - "Segue pra mais conteúdos assim"
   - "Salva pra não esquecer"

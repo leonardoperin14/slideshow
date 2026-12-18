@@ -91,14 +91,36 @@ def listar_contas() -> list[dict]:
     return _get("/accounts").get("accounts", [])
 
 
-def conta_tiktok() -> dict:
-    """Devolve a conta do TikTok conectada, ou explica como conectar."""
+def conta_tiktok(perfil: str = "") -> dict:
+    """Seleciona a conta do post pelo @ do perfil; nunca adivinha entre várias."""
     contas = [c for c in listar_contas() if c.get("platform") == "tiktok"]
     if not contas:
         raise ZernioNaoConfigurado(
             "Nenhuma conta do TikTok conectada na Zernio.\n"
             "Rode: python -m src.zernio --conectar\n"
             "Abra a URL no navegador, autorize e rode --contas pra confirmar."
+        )
+    if perfil:
+        esperado = perfil.strip().lstrip("@").casefold()
+        correspondentes = [
+            c for c in contas
+            if str(c.get("username", "")).strip().lstrip("@").casefold() == esperado
+        ]
+        if len(correspondentes) == 1:
+            return correspondentes[0]
+        if not correspondentes:
+            conectadas = ", ".join(f"@{c.get('username', '?')}" for c in contas)
+            raise ZernioNaoConfigurado(
+                f"O post está marcado para {perfil}, mas essa conta não foi encontrada. "
+                f"Contas TikTok conectadas: {conectadas or '(sem usuário identificado)'}."
+            )
+        raise ZernioNaoConfigurado(
+            f"Mais de uma conta TikTok corresponde a {perfil}; selecione uma conta única."
+        )
+    if len(contas) > 1:
+        raise ZernioNaoConfigurado(
+            "Há mais de uma conta TikTok conectada e este post não tem 'perfil' "
+            "em meta.json. Informe o perfil antes de enviar."
         )
     return contas[0]
 
@@ -198,7 +220,10 @@ def montar_payload(preparado: dict, meta: dict, account_id: str, *,
         "tiktokSettings": tiktok,
     }
     if rascunho:
-        payload["publishNow"] = True          # "envia agora" = cai na inbox
+        # Para TikTok, o rascunho que chega ao app é o envio imediato com a
+        # marca de draft dentro de tiktokSettings. `isDraft` no nível principal
+        # cria apenas um rascunho interno da Zernio, sem entregar à inbox.
+        payload["publishNow"] = True
     elif agendar:
         payload["scheduledFor"] = _quando(agendar)
         payload["timezone"] = TIMEZONE
@@ -222,7 +247,7 @@ def enviar(post_dir: Path, *, rascunho: bool = False, agendar: str = "",
         )
         return {"dry_run": True, "post_id": preparado["post_id"], "payload": payload}
 
-    conta = conta_tiktok()
+    conta = conta_tiktok(str(meta.get("perfil") or ""))
     account_id = conta.get("_id") or conta.get("id")
 
     if not rascunho:
@@ -319,8 +344,19 @@ def main() -> None:
     print(json.dumps(resultado, ensure_ascii=False, indent=2))
 
     if args.arquivar and not args.dry_run:
-        destino = fila.marcar_postado(post_dir.name, agendado=args.agendar)
-        print(f"✓ arquivado em {destino}")
+        resposta = resultado.get("resposta", {})
+        post_result = resposta.get("post", {})
+        falhou = post_result.get("status") == "failed" or bool(
+            resposta.get("error")
+        )
+        if falhou:
+            print("! envio falhou; post mantido fora da fila para revisão.")
+        else:
+            status = "rascunho_enviado" if args.rascunho else "postado"
+            destino = fila.marcar_postado(
+                post_dir.name, agendado=args.agendar, status=status
+            )
+            print(f"✓ arquivado em {destino}")
 
 
 if __name__ == "__main__":

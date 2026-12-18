@@ -1,0 +1,93 @@
+{
+  "posts": [
+    {
+      "reference_copy": "meus-top-06-17k-inveja",
+      "title": "5 sinais de inveja que podem aparecer quando você vence",
+      "points": [
+        "Depois da sua notícia, muda de assunto sem reconhecer a conquista.",
+        "Chama de sorte um resultado que você explica com esforço.",
+        "Compara a própria trajetória logo depois de ouvir sua vitória.",
+        "Fica distante justamente quando você gostaria de dividir a fase boa.",
+        "Faz piada com a conquista e recua quando você pergunta por quê."
+      ],
+      "engagement_hook": "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_kind": "share",
+      "cta": "Já foi traído por confiar demais? Aprenda a reconhecer sinais com o Método Cavaleiro Branco. Link na bio.",
+      "cta_legenda": "Já foi traído por confiar demais? Aprenda a reconhecer sinais com o Método Cavaleiro Branco. Link na bio.",
+      "engagement_cta": "Comenta qual atitude merece mais atenção.",
+      "caption": "Uma atitude isolada não prova inveja; observe repetição e contexto.",
+      "hashtags": ["#inveja", "#relacionamentos"]
+    },
+    {
+      "reference_copy": "meus-top-02-47k-presenca",
+      "title": "4 atitudes de confiança sem precisar intimidar ninguém",
+      "points": [
+        "Deixe os ombros soltos e mantenha uma postura firme, sem forçar espaço.",
+        "Deixe o rosto acompanhar o sorriso, sem fabricar simpatia.",
+        "Faça uma pausa antes de responder quando a pressão aumentar.",
+        "Fale com intenção e escute; presença não exige dominar a conversa."
+      ],
+      "engagement_hook": "Salve para reler antes de uma conversa difícil.",
+      "engagement_kind": "save",
+      "cta": "Cansado de ser enganado? Aprenda a identificar manipulação com o Método Cavaleiro Branco. Link na bio.",
+      "cta_legenda": "Cansado de ser enganado? Aprenda a identificar manipulação com o Método Cavaleiro Branco. Link na bio.",
+      "engagement_cta": "Comenta qual atitude passa mais confiança.",
+      "caption": "Firmeza não precisa virar confronto.",
+      "hashtags": ["#confianca", "#presenca"]
+    },
+    {
+      "reference_copy": "meus-top-08-13k-sinal-corporal",
+      "title": "5 sinais do corpo que pedem contexto, não julgamento",
+      "points": [
+        "O olhar desvia mais que o habitual, mas isso não prova mentira.",
+        "Os ombros ficam rígidos quando o assunto muda; observe a situação.",
+        "A respiração acelera após uma pergunta; ansiedade tem várias causas.",
+        "As mãos param de se mover durante um trecho delicado da conversa.",
+        "A postura muda quando alguém chega; compare com o padrão habitual."
+      ],
+      "engagement_hook": "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_kind": "share",
+      "cta": "Tem medo de ser manipulado de novo? Aprenda a ler os sinais com o Método Cavaleiro Branco. Link na bio.",
+      "cta_legenda": "Tem medo de ser manipulado de novo? Aprenda a ler os sinais com o Método Cavaleiro Branco. Link na bio.",
+      "engagement_cta": "Comenta qual sinal costuma passar despercebido.",
+      "caption": "Um gesto isolado não revela intenção.",
+      "hashtags": ["#linguagemcorporal", "#lerpessoas"]
+    },
+    {
+      "reference_copy": "meus-top-03-37k-insonia",
+      "title": "5 pensamentos que voltam depois de uma conversa dolorosa",
+      "points": [
+        "Você repassa cada frase tentando entender quando perdeu a confiança.",
+        "Uma resposta que faltou volta à cabeça na hora de dormir.",
+        "Você compara versões porque algo importante parece não encaixar.",
+        "Ensaia o que diria se aquela discussão começasse outra vez.",
+        "Procura explicações para uma relação que deixou você desconfiado."
+      ],
+      "engagement_hook": "Salve este post para usar em uma discussão difícil.",
+      "engagement_kind": "save",
+      "cta": "Descobriu tarde que estavam te manipulando? Aprenda a perceber antes com o Método Cavaleiro Branco. Link na bio.",
+      "cta_legenda": "Descobriu tarde que estavam te manipulando? Aprenda a perceber antes com o Método Cavaleiro Branco. Link na bio.",
+      "engagement_cta": "Comenta qual pensamento mais demora a passar.",
+      "caption": "Desconfiança merece contexto, não uma conclusão apressada.",
+      "hashtags": ["#relacionamentos", "#autoprotecao"]
+    },
+    {
+      "reference_copy": "tiktok-hiddenthoughts0000-7624938245608066336",
+      "title": "5 pequenos sinais para observar antes de confiar de novo",
+      "points": [
+        "A pessoa muda de assunto quando você pergunta algo importante.",
+        "Combina uma coisa e depois descreve o acordo de outro jeito.",
+        "Faz piada com seu limite e observa se você recua.",
+        "Demonstra atenção apenas quando precisa de alguma coisa sua.",
+        "Pede confiança, mas evita esclarecer atitudes que causaram dúvida."
+      ],
+      "engagement_hook": "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_kind": "share",
+      "cta": "Não quer cair em conversa de novo? Aprenda a ler pessoas com o Método Cavaleiro Branco. Link na bio.",
+      "cta_legenda": "Não quer cair em conversa de novo? Aprenda a ler pessoas com o Método Cavaleiro Branco. Link na bio.",
+      "engagement_cta": "Comenta qual atitude pede uma conversa clara.",
+      "caption": "Observe o padrão antes de decidir o que ele significa.",
+      "hashtags": ["#comportamento", "#autoprotecao"]
+    }
+  ]
+}

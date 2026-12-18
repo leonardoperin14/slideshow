@@ -1,0 +1,94 @@
+{
+  "posts": [
+    {
+      "reference_copy": "meus-top-01-136k-sinais-corporais",
+      "title": "5 sinais para ler alguém em menos de um minuto",
+      "points": [
+        "Quem usa roupa chamativa pode estar buscando atenção.",
+        "Quem fala lenta e calculadamente pode escolher cada palavra.",
+        "Quem faz piada sem pausa pode estar evitando algum assunto.",
+        "Quem domina a conversa pode estar tentando provar alguma coisa.",
+        "Quem evita olhar nos olhos merece atenção, mas não prova mentira."
+      ],
+      "engagement_hook": "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_kind": "share",
+      "cta": "Foi enganado? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "cta_legenda": "Enganado? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "engagement_cta": "Comenta qual sinal você já percebeu.",
+      "caption": "Um gesto isolado não revela caráter; observe o conjunto.",
+      "hashtags": ["#lerpessoas", "#linguagemcorporal"]
+    },
+    {
+      "reference_copy": "meus-top-05-27k-manipulacao",
+      "title": "6 sinais de que podem estar manipulando você",
+      "points": [
+        "Quando fazem você pedir desculpas por algo que nem fez.",
+        "Quando a versão muda, você duvida da própria lembrança.",
+        "Elogios intensos no começo podem baixar sua cautela.",
+        "Quando apressam sua decisão, sobra menos tempo para avaliar.",
+        "Tentam desqualificar quem poderia oferecer outra perspectiva.",
+        "Quando se fazem de vítima, a culpa volta para você."
+      ],
+      "engagement_hook": "Salve para reconhecer a pressão antes de decidir.",
+      "engagement_kind": "save",
+      "cta": "Descobriu tarde que te manipularam? Reconheça sinais. Método Cavaleiro Branco na bio.",
+      "cta_legenda": "Manipulado tarde? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "engagement_cta": "Comenta qual padrão você já viveu.",
+      "caption": "Pressa e culpa podem embaralhar sua leitura da situação.",
+      "hashtags": ["#manipulacao", "#relacionamentos"]
+    },
+    {
+      "reference_copy": "meus-top-07-15k-respeito",
+      "title": "5 sinais de que alguém respeita você de verdade",
+      "points": [
+        "Quem avisa antes não coloca você diante de um fato consumado.",
+        "Quem discorda diretamente não alimenta críticas pelas costas.",
+        "Quem lembra seu pedido não exige que você repita duas vezes.",
+        "Quem aceita seu não respeita o limite sem negociar de novo.",
+        "Quem guarda algo confidencial não usa isso numa briga."
+      ],
+      "engagement_hook": "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_kind": "share",
+      "cta": "Foi traído? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "cta_legenda": "Traído? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "engagement_cta": "Comenta qual atitude é respeito para você.",
+      "caption": "Respeito aparece nas atitudes, sobretudo diante dos seus limites.",
+      "hashtags": ["#respeito", "#relacoes"]
+    },
+    {
+      "reference_copy": "meus-top-09-13k-presenca-limite",
+      "title": "4 atitudes que mostram que você não é fácil de manipular",
+      "points": [
+        "Mantenha a voz firme quando tentarem tirar você do eixo.",
+        "Não sorria para aliviar um desconforto que você não criou.",
+        "Diga o que pensa e não corra para preencher o silêncio.",
+        "Depois de falar seu limite, deixe a atitude sustentá-lo."
+      ],
+      "engagement_hook": "Salve para reler antes de uma conversa difícil.",
+      "engagement_kind": "save",
+      "cta": "Manipulado? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "cta_legenda": "Manipulado? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "engagement_cta": "Comenta qual limite quer sustentar.",
+      "caption": "Presença também é não abandonar seus limites para ser aceito.",
+      "hashtags": ["#presenca", "#confianca"]
+    },
+    {
+      "reference_copy": "meus-top-10-12k-ponto-fraco",
+      "title": "Como perceber o ponto fraco que usam contra você",
+      "points": [
+        "Quem elogia sua pressa pode querer uma decisão sem reflexão.",
+        "Oferece ajuda sem você pedir e depois cobra algo em troca.",
+        "Lembra um favor antigo quando prepara uma nova cobrança.",
+        "Diz ser a única pessoa que entende e afasta outras opiniões.",
+        "Critica sua proteção para manter acesso além do seu limite."
+      ],
+      "engagement_hook": "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_kind": "share",
+      "cta": "Cansado de cair em conversa? Reconheça sinais. Método Cavaleiro Branco no link da bio.",
+      "cta_legenda": "Cansado de cair em conversa? Reconheça sinais. Método Cavaleiro Branco na bio.",
+      "engagement_cta": "Comenta qual padrão você reconheceu.",
+      "caption": "Seu ponto fraco perde força quando você reconhece como o pressionam.",
+      "hashtags": ["#autoconhecimento", "#limites"]
+    }
+  ]
+}

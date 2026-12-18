@@ -1,0 +1,38 @@
+# Variações baseadas no formato da referência, com arte vitoriana exclusiva.
+
+nome: "ler-pessoas-vitoriana"
+
+tema: "ler pessoas pelos sinais que elas dão sem perceber"
+
+contexto: >
+  Carrossel de psicologia e comportamento para TikTok. Tom observador, seco e
+  instigante, em terceira pessoa, revelando padrões que a pessoa tenta esconder.
+  Uma afirmação curta por slide, em português do Brasil. Manter a estrutura da
+  referência: capa sem número, cinco observações numeradas e CTA final para o
+  link da bio. O hook de engajamento da adaptação entra sempre no slide 4.
+
+estilo: "pinteres-arte-vitoriana"
+
+referencia: "tiktok-dark-psychology-arts-7609406094879804705"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7609406094879804705"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+slides:
+  min: 5
+  max: 5
+
+engagement_slide: true
+engagement_after: 2
+
+hashtags_base: ["#psicologia", "#lerpessoas", "#comportamento", "#linguagemcorporal", "#fyp"]
+
+oferta: true
+ctas: []
+
+musica: "liquid smooth - militantangel.exe"
+
+idioma: "pt-BR"

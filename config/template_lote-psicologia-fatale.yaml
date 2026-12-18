@@ -1,0 +1,21 @@
+nome: "lote-psicologia-fatale-20260923"
+perfil: "@psicologiafatale"
+tema: "confiança, mentira, intimidação e proteção em conversas"
+contexto: >
+  Use os posts externos de referência indicados em cada conteúdo como matriz de
+  copy. Preserve a ordem das ideias úteis, adaptando para reconhecimento e
+  autoproteção; não ensine manipulação. Escreva em português do Brasil, com tom
+  analítico e frases curtas. Evite afirmações absolutas sobre linguagem corporal.
+  O CTA final deve conectar dor real, resolução, Método Cavaleiro Branco e link
+  da bio.
+estilo: "patrick-jane-pinterest"
+replicas: 5
+slides:
+  min: 4
+  max: 6
+engagement_slide: true
+engagement_after: 2
+hashtags_base: ["#psicologia", "#comportamento", "#autoprotecao", "#fyp"]
+oferta: true
+ctas: []
+idioma: "pt-BR"

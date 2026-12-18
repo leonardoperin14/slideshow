@@ -13,7 +13,10 @@ def list_images(style_dir: Path) -> list[Path]:
         raise FileNotFoundError(f"Pasta de estilo não encontrada: {style_dir}")
     imgs = [
         p for p in sorted(style_dir.iterdir())
-        if p.is_file() and p.suffix.lower() in IMAGE_EXTS
+        if p.is_file()
+        and p.suffix.lower() in IMAGE_EXTS
+        # Folhas de contato e prévias são artefatos de revisão, não fundos.
+        and not p.name.casefold().startswith(("contact-sheet", "post-preview"))
     ]
     return imgs
 

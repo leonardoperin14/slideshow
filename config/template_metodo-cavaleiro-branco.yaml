@@ -1,0 +1,40 @@
+# Conteúdo inspirado no formato do TikTok de psicologia sombria e confiança.
+# Este tema usa exclusivamente o banco visual do Patrick Jane.
+
+nome: "metodo-cavaleiro-branco"
+
+tema: "presença, postura e respostas que mantêm você no controle"
+
+contexto: >
+  Carrossel curto para quem quer parecer mais seguro sem agir de forma
+  agressiva. Capa com promessa direta. Itens em tom imperativo, uma ação por
+  slide, frases curtas e visuais: postura, olhar, ritmo, silêncio e resposta.
+  Incluir um hook de engajamento depois do segundo item, com compartilhamento
+  indireto ou salvamento por um motivo concreto. O fechamento apresenta o Método Cavaleiro Branco no
+  link da bio. Português do Brasil.
+
+estilo: "patrick-jane-pinterest"
+
+referencia: "tiktok-nova-referencia"
+
+origem:
+  url: "https://vt.tiktok.com/ZSVcANaMD/"
+  autor: "donwuin0"
+
+replicas: 5
+
+slides:
+  min: 4
+  max: 4
+
+engagement_slide: true
+engagement_after: 2
+
+hashtags_base: ["#psicologia", "#confianca", "#presenca", "#comportamento", "#fyp"]
+
+oferta: true
+ctas: []
+
+musica: "Mysterious and sad BGM"
+
+idioma: "pt-BR"

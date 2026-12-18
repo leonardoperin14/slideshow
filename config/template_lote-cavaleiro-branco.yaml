@@ -1,0 +1,20 @@
+nome: "lote-cavaleiro-branco-20260923"
+perfil: "@cavaleiro_branco4"
+tema: "leitura de pessoas, manipulação, respeito e limites"
+contexto: >
+  Use os posts próprios de referência indicados em cada conteúdo como matriz de
+  copy. Preserve a ordem e o núcleo das ideias, mudando a redação e detalhes.
+  Português do Brasil, observação direta, frases curtas e sem certezas sobre
+  caráter ou intenção com base em um único gesto. O CTA final deve conectar dor
+  real, resolução, Método Cavaleiro Branco e link da bio.
+estilo: "pinteres-arte-vitoriana"
+replicas: 5
+slides:
+  min: 4
+  max: 6
+engagement_slide: true
+engagement_after: 2
+hashtags_base: ["#psicologia", "#comportamento", "#autoconhecimento", "#fyp"]
+oferta: true
+ctas: []
+idioma: "pt-BR"

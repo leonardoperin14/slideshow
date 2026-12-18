@@ -1,0 +1,39 @@
+# Replica o formato da referência: 5 frases numeradas + CTA, sem capa separada.
+
+nome: "influencia-cavaleiro-branco"
+
+tema: "percepção, influência e autocontrole sem manipulação"
+
+contexto: >
+  Carrossel curto inspirado na referência. Não criar capa: cada tela é uma
+  afirmação numerada, com uma frase forte e independente. O tom é sombrio,
+  elegante e instigante, falando diretamente com "você". A ideia é gerar
+  identificação e curiosidade sem prometer poderes sobrenaturais, diagnósticos
+  ou manipulação. A sexta tela é um CTA concreto para o guia. Português do Brasil.
+
+estilo: "pinteres-arte-vitoriana"
+
+referencia: "tiktok-hiddenthoughts-7645421880849059105"
+
+origem:
+  url: "https://www.tiktok.com/@hiddenthoughts0000/photo/7645421880849059105"
+  autor: "hiddenthoughts0000"
+
+replicas: 5
+
+capa: false
+
+slides:
+  min: 5
+  max: 5
+
+hashtags_base: ["#psicologia", "#influencia", "#autocontrole", "#confianca", "#fyp"]
+
+oferta: true
+engagement_slide: true
+engagement_after: 2
+ctas: []
+
+musica: "HATRED - Super Slowed - Phonkha"
+
+idioma: "pt-BR"

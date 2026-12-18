@@ -102,14 +102,19 @@ def preparar(post_dir: Path, leve: bool = False) -> dict:
     }
 
 
-def marcar_postado(post_id: str, agendado: str = "", url: str = "") -> Path:
+def marcar_postado(
+    post_id: str,
+    agendado: str = "",
+    url: str = "",
+    status: str = "postado",
+) -> Path:
     aprovado = _out_root() / "aprovado" / post_id
     if not aprovado.exists():
         raise FileNotFoundError(f"Post aprovado não encontrado: {aprovado}")
 
     meta_path = aprovado / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    meta["status"] = "agendado" if agendado else "postado"
+    meta["status"] = "agendado" if agendado else status
     meta["postado_em"] = datetime.now().isoformat(timespec="seconds")
     if agendado:
         meta["agendado_para"] = agendado

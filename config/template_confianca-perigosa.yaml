@@ -11,7 +11,7 @@ contexto: >
   curta, do tipo que a pessoa consegue aplicar na próxima conversa. Sem
   motivação genérica e sem autoajuda fofa. Português do Brasil.
 
-estilo: ["leonardoai-red-eldritch", "pinteres-arte-vitoriana", "pinterest-pessoas-misteriosas"]
+estilo: "pinteres-arte-vitoriana"
 
 referencia: "tiktok-dark-psychology-arts-7607793671169232160"
 
@@ -29,7 +29,8 @@ slides:
 hashtags_base: ["#confianca", "#psicologia", "#presenca", "#mentalidade", "#fyp"]
 
 oferta: true
-isca_penultimo: true
+engagement_slide: true
+engagement_after: 2
 ctas: []
 
 musica: "original sound - snk.nobody"

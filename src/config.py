@@ -29,7 +29,7 @@ def load_settings(path: str | Path = "config/settings.yaml") -> dict:
 
 
 def load_oferta(path: str | Path = "config/oferta.yaml") -> dict:
-    """Oferta central (quiz do link da bio) usada como CTA de todos os posts.
+    """Oferta central usada como CTA e linha de conversão dos posts.
 
     Se o arquivo não existir, devolve {} e o pipeline volta a usar os `ctas`
     escritos no próprio template."""
@@ -39,6 +39,30 @@ def load_oferta(path: str | Path = "config/oferta.yaml") -> dict:
     if not p.exists():
         return {}
     return _read_yaml(p)
+
+
+def load_template_oferta(
+    template: dict,
+    default_path: str | Path = "config/oferta.yaml",
+) -> dict:
+    """Resolve a oferta global ou específica do template.
+
+    ``oferta: true`` (ou ausente) preserva o comportamento atual. Para um
+    nicho futuro, o template pode apontar para um YAML próprio com
+    ``oferta: config/oferta-relacionamentos.yaml`` ou fornecer um mapa inline.
+    ``oferta: false`` desliga o CTA comercial.
+    """
+    value = template.get("oferta", True)
+    if value is False or (
+        isinstance(value, str)
+        and value.strip().casefold() in {"false", "no", "nao", "não"}
+    ):
+        return {}
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str) and value.strip().casefold() not in {"true", "yes", "sim"}:
+        return load_oferta(value)
+    return load_oferta(default_path)
 
 
 def load_template(path: str | Path) -> dict:

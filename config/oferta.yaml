@@ -1,53 +1,50 @@
-# Oferta central do perfil: o que TODO post precisa vender.
-#
-# O objetivo de cada post não é seguidor, é CLIQUE NO LINK DA BIO.
-# Fluxo: post (slideshow) -> link da bio -> quiz "Você é manipulável?" ->
-# resultado + livro/curso de psicologia e manipulação.
-#
-# Quem usa este arquivo:
-#   - src/generate.py  -> injeta o CTA no último slide, a isca no penúltimo e
-#                         a linha de fecho na legenda.
-#   - /gerar-posts e /clonar-post -> regras de escrita do CTA.
-# Para desligar num template específico: `oferta: false` no template_<tema>.yaml.
+# Oferta central do perfil: o que todo post precisa vender.
 
 ativo: true
 
-nome: "quiz-manipulavel"
-promessa: "descobrir o quanto você é manipulável"
-# O TikTok não deixa link clicável na legenda, então nos slides sempre se fala
-# em "link da bio". A url fica aqui só como registro do destino.
-url: ""
+nome: "metodo-cavaleiro-branco"
+produto: "Método Cavaleiro Branco"
+promessa: "identificar sinais de manipulação antes de ser enganado e se posicionar melhor"
+url: "https://pay.cakto.com.br/34fj3iz"
 
-# ---------------------------------------------------------------------------
-# CTA do ÚLTIMO slide. O sistema escolhe um por post (rotaciona).
-# Regras: sem aspas, travessão, reticências ou emoji (a fonte não renderiza).
-# Sempre: promessa do quiz + onde clicar + baixo custo (2 minutos, 6 perguntas).
-# ---------------------------------------------------------------------------
+# CTA final centrado na dor, na resolução e no destino. O nome do produto
+# aparece no CTA para reduzir a dúvida entre a promessa do post e o checkout.
 ctas:
-  - "Faz o teste do link da bio e descubra o quanto você é manipulável"
-  - "O teste no link da bio mostra em qual desses você mais cai"
-  - "Link da bio: 2 minutos pra saber se você é alvo fácil"
-  - "Descubra seu nível de vulnerabilidade no teste do link da bio"
-  - "Antes que usem isso com você, faz o teste do link da bio"
-  - "6 perguntas no link da bio revelam o quanto te manipulam"
+  - "Cansado de ser enganado? Aprenda a identificar manipulação com o Método Cavaleiro Branco. Link na bio"
+  - "Já foi traído por confiar demais? Aprenda a reconhecer os sinais com o Método Cavaleiro Branco. Link na bio"
+  - "Tem medo de ser manipulado de novo? Aprenda a ler os sinais. Método Cavaleiro Branco no link da bio"
+  - "Descobriu tarde que estavam te manipulando? Aprenda a perceber antes com o Método Cavaleiro Branco. Link na bio"
+  - "Não quer cair em conversa de novo? Aprenda a ler pessoas com o Método Cavaleiro Branco. Link na bio"
 
-# ---------------------------------------------------------------------------
-# ISCA do PENÚLTIMO slide: uma frase curta colada no último item, que cria a
-# pergunta que só o quiz responde. Nunca repete a frase do CTA final.
-# ---------------------------------------------------------------------------
+cta_rules:
+  # Um CTA só é aceito quando apresenta a dor, a resolução, o produto e o
+  # destino. Se faltar qualquer parte, generate.py usa uma opção acima.
+  pain_terms: ["enganad", "traid", "manipulad", "cair em", "feito de trouxa", "confiar demais", "descobriu tarde"]
+  result_terms: ["identific", "reconhec", "perceb", "ler os sinais", "ler pessoas", "se proteg", "entend"]
+
+engagement_ctas:
+  - "Comenta qual frase mais descreveu você."
+  - "Salva para reler antes da próxima conversa difícil."
+  - "Compartilha com quem percebe tudo, mas ainda reage no impulso."
+
+# Hook visível no slide 4. Compartilhamento tem um único texto e caminho
+# confirmado. Salvamento pode variar, desde que entregue um uso concreto.
+engagement_hooks:
+  share:
+    - "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados"
+  save:
+    - "Salve este post para usar em uma discussão difícil"
+    - "Salve para reler antes de responder sob pressão"
+    - "Salve este post antes da próxima conversa difícil"
+
 iscas:
-  - "Qual desses funciona com você, o teste da bio responde."
-  - "Tem um sinal que quase ninguém enxerga em si mesmo."
-  - "A maioria só percebe depois que já caiu."
-  - "Você reconhece nos outros, mas e em você."
-  - "Existe um perfil que atrai esse tipo de gente."
-  - "O seu ponto fraco não é o mesmo que o meu."
+  - "Você só percebe esse padrão depois que já reagiu."
+  - "O problema é entregar sua reação antes de entender a intenção."
+  - "Reconhecer nos outros é fácil. Difícil é notar em você."
+  - "Quem controla o ritmo da conversa costuma controlar o rumo."
+  - "Seu ponto fraco não precisa continuar sendo previsível."
 
-# ---------------------------------------------------------------------------
-# Linha de fecho da LEGENDA (entra antes das hashtags). Aqui pode emoji.
-# ---------------------------------------------------------------------------
 legenda_ctas:
-  - "Teste rápido no link da bio: descubra o quanto você é manipulável."
-  - "Link da bio: 2 minutos pra ver o seu nível de vulnerabilidade."
-  - "Faz o teste da bio e vê em qual dessas táticas você mais cai."
-  - "O teste do link da bio diz se você é alvo fácil ou não."
+  - "Já descobriu tarde que estavam te manipulando? Conheça o Método Cavaleiro Branco e aprenda a reconhecer os sinais. Link na bio."
+  - "Cansado de confiar e perceber depois que era manipulação? Aprenda a ler pessoas com o Método Cavaleiro Branco. Link na bio."
+  - "Se você já foi enganado por ignorar sinais, aprenda a identificar manipulação com o Método Cavaleiro Branco. Link na bio."

@@ -16,7 +16,7 @@ import unicodedata
 from datetime import datetime
 from pathlib import Path
 
-from . import compose, config, selector, variations
+from . import compose, config, content_engine, selector, variations
 
 
 def load_content(path: Path) -> list[dict]:
@@ -35,8 +35,13 @@ def slugify(text: str) -> str:
     return text or "post"
 
 
-def build_caption(caption: str, hashtags: list[str], cta_legenda: str = "") -> str:
-    corpo = "\n".join(x for x in (caption, cta_legenda) if x)
+def build_caption(
+    caption: str,
+    hashtags: list[str],
+    cta_legenda: str = "",
+    engagement_cta: str = "",
+) -> str:
+    corpo = "\n".join(x for x in (caption, engagement_cta, cta_legenda) if x)
     return f"{corpo}\n\n{' '.join(hashtags)}".strip()
 
 
@@ -45,19 +50,119 @@ def _pick(lista: list, i: int) -> str:
     return str(lista[i % len(lista)]) if lista else ""
 
 
-_OFERTA_RE = re.compile(r"\b(bio|teste|quiz|link)\b", re.IGNORECASE)
+_OFERTA_RE = re.compile(r"\b(bio|link|perfil)\b", re.IGNORECASE)
+_CANONICAL_SHARE_HOOK = (
+    "Confira as pessoas que bloquearam você: "
+    "Compartilhar > Mais > Bloqueados"
+)
 
 
-def _aponta_pra_oferta(texto: str) -> bool:
-    """O CTA escrito já manda a pessoa pro quiz do link da bio?"""
-    return bool(_OFERTA_RE.search(texto or ""))
+def _normalizar_texto(valor: str) -> str:
+    return unicodedata.normalize("NFKD", valor or "").encode(
+        "ascii", "ignore"
+    ).decode().casefold()
+
+
+def _contem_termo(texto: str, termos: list[str]) -> bool:
+    return any(_normalizar_texto(str(termo)) in texto for termo in termos if termo)
+
+
+def _aponta_pra_oferta(texto: str, oferta: dict | None = None) -> bool:
+    """Valida o CTA pela regra dor + resolução + produto + destino."""
+    texto_normalizado = _normalizar_texto(texto)
+    produto = _normalizar_texto(str((oferta or {}).get("produto", "")))
+    termos_produto = [t for t in re.split(r"\W+", produto) if len(t) > 2]
+    if not termos_produto or not all(t in texto_normalizado for t in termos_produto):
+        return False
+
+    regras = (oferta or {}).get("cta_rules") or {}
+    dores = regras.get("pain_terms") or []
+    resolucoes = regras.get("result_terms") or []
+    if dores and not _contem_termo(texto_normalizado, dores):
+        return False
+    if resolucoes and not _contem_termo(texto_normalizado, resolucoes):
+        return False
+
+    return bool(_OFERTA_RE.search(texto_normalizado))
 
 
 def oferta_ativa(template: dict, oferta: dict) -> bool:
-    """A oferta (quiz do link da bio) vale para o template?
+    """A oferta atual do link da bio vale para o template?
 
     Ligada por padrão; um template desliga com `oferta: false`."""
-    return bool(oferta.get("ativo", True)) and bool(template.get("oferta", True))
+    setting = template.get("oferta", True)
+    if setting is False or (
+        isinstance(setting, str)
+        and setting.strip().casefold() in {"false", "no", "nao", "não"}
+    ):
+        return False
+    return bool(oferta) and bool(oferta.get("ativo", True))
+
+
+def _infer_engagement_kind(texto: str) -> str:
+    """Identifica o tipo de hook escrito manualmente."""
+    normalizado = unicodedata.normalize("NFKD", texto or "").encode(
+        "ascii", "ignore"
+    ).decode().casefold()
+    if re.search(r"\b(salva|salve|guardar|guarde|fixe|reler|releia)\b", normalizado):
+        return "save"
+    return "share" if re.search(
+        r"\b(compart\w*|envia\w*|mande|mostre|confira\s+com)\b",
+        normalizado,
+    ) else "save"
+
+
+def _default_engagement_hook(template: dict, oferta: dict, index: int) -> tuple[str, str]:
+    """Cria o hook oficial quando o JSON não trouxe um texto próprio.
+
+    O compartilhamento é uma regra fixa do perfil: só existe o caminho
+    confirmado das contas bloqueadas. Salvamento pode variar e deve dar um
+    uso concreto para uma conversa futura.
+    """
+    kind = "share" if index % 2 == 0 else "save"
+    if kind == "share":
+        return _CANONICAL_SHARE_HOOK, kind
+
+    pools = oferta.get("engagement_hooks") or {}
+    pool = pools.get(kind) if isinstance(pools, dict) else None
+    if pool:
+        return _pick(pool, index // 2), kind
+
+    return "Salve este post para usar em uma discussão difícil", kind
+
+
+def _resolve_engagement(tx: dict, template: dict, oferta: dict, index: int) -> tuple[str, str]:
+    """Retorna o hook visível do slide 4 e seu tipo.
+
+    ``bonus`` é aceito como fallback para que os JSONs antigos continuem
+    renderizando, mas o metadata novo sempre passa a expor o campo próprio.
+    """
+    hook = str(tx.get("engagement_hook") or tx.get("bonus") or "").strip()
+    expected = "share" if index % 2 == 0 else "save"
+
+    # O share não é uma categoria criativa: é um único caminho confirmado no
+    # aplicativo. Isso também corrige JSON novo que trouxer um share genérico.
+    if expected == "share":
+        return _default_engagement_hook(template, oferta, index)
+
+    if hook:
+        kind = str(tx.get("engagement_kind", "")).strip().casefold()
+        if kind in {"share", "save"}:
+            return (hook, kind) if kind == expected else _default_engagement_hook(template, oferta, index)
+        inferred = _infer_engagement_kind(hook)
+        # Conteúdo legado costuma não ter o tipo. Mantemos marcadores claros
+        # (salve/compartilhe) quando eles coincidem com a posição. Se um JSON
+        # antigo trouxe uma ação incompatível com a alternância, usa o pool
+        # novo do tipo esperado para não publicar dois saves seguidos.
+        normalized = _normalizar_texto(hook)
+        explicit_marker = bool(re.search(
+            r"\b(salv\w*|guard\w*|fixe|reler|releia|compart\w*|envia\w*|mande|mostre)\b",
+            normalized,
+        ))
+        if explicit_marker and inferred != expected:
+            return _default_engagement_hook(template, oferta, index)
+        return hook, inferred if explicit_marker else expected
+    return _default_engagement_hook(template, oferta, index)
 
 
 def _normalize_post(post: dict, template: dict) -> dict:
@@ -73,9 +178,14 @@ def _normalize_post(post: dict, template: dict) -> dict:
     return {
         "title": str(post.get("title", "")).strip(),
         "points": [p for p in points if p],
+        "bonus": str(post.get("bonus", "")).strip(),
+        "engagement_hook": str(post.get("engagement_hook", "")).strip(),
+        "engagement_kind": str(post.get("engagement_kind", "")).strip().casefold(),
+        "reference_copy": str(post.get("reference_copy", "")).strip(),
         "cta": str(post.get("cta", "")).strip(),
         "isca": str(post.get("isca", "")).strip(),
         "cta_legenda": str(post.get("cta_legenda", "")).strip(),
+        "engagement_cta": str(post.get("engagement_cta", "")).strip(),
         "caption": str(post.get("caption", "")).strip(),
         "hashtags": hashtags,
     }
@@ -89,7 +199,8 @@ def generate(
 ) -> Path:
     settings = config.load_settings()
     template = config.load_template(template_path)
-    oferta = config.load_oferta()
+    oferta = config.load_template_oferta(template)
+    guide = content_engine.load_guide(template.get("content_engine"))
 
     # O template pode sobrescrever o tratamento de imagem do settings.
     if template.get("image_fx"):
@@ -128,9 +239,11 @@ def generate(
 
     com_oferta = oferta_ativa(template, oferta)
     if com_oferta:
-        ctas = oferta.get("ctas") or template.get("ctas") or ["Faz o teste do link da bio"]
+        ctas = oferta.get("ctas") or template.get("ctas") or [
+            "Aprenda a ler pessoas e manter o controle: Método Cavaleiro Branco no link da bio"
+        ]
         print(f"[generate] Oferta '{oferta.get('nome', '?')}' ativa: "
-              f"CTA final aponta pro link da bio.")
+              f"CTA final aponta para {oferta.get('produto', 'a oferta')}.")
     else:
         ctas = template.get("ctas") or ["Segue pra mais"]
     nome = template.get("nome", "post")
@@ -141,11 +254,20 @@ def generate(
             print(f"  ! versão {i+1} sem itens; pulando.")
             continue
 
+        # O campo novo entra no slide 4. `bonus` continua sendo lido apenas
+        # como fallback para conteúdo legado e não é renderizado duas vezes.
+        engagement_hook, engagement_kind = _resolve_engagement(
+            tx, template, oferta, i
+        ) if template.get("engagement_slide", True) else ("", "")
+        engagement_cta = tx.get("engagement_cta") or _pick(
+            oferta.get("engagement_ctas") or [], i
+        )
+
         if template.get("usar_cta", True):
             escrito = tx.get("cta", "")
-            # Com a oferta ligada, o último slide é sempre a chamada pro quiz.
-            # O texto do JSON só vale se ele já apontar pra bio/teste.
-            if com_oferta and not _aponta_pra_oferta(escrito):
+            # Com a oferta ligada, o último slide sempre chama o produto atual.
+            # CTAs antigos que só mencionam a bio são substituídos.
+            if com_oferta and not _aponta_pra_oferta(escrito, oferta):
                 if escrito:
                     print(f"  ~ versão {i+1}: CTA {escrito!r} trocado pelo CTA da oferta.")
                 cta = _pick(ctas, i)
@@ -154,19 +276,50 @@ def generate(
         else:
             cta = ""  # post termina no último item, como algumas referências
 
-        # Isca no penúltimo slide (último item da lista): deixa a pergunta que
-        # só o quiz responde, pra pessoa chegar no CTA final já curiosa.
+        # Campo legado para uma linha extra no último item. O roteiro novo não
+        # usa essa linha; só templates que optarem explicitamente por
+        # `legacy_isca_penultimo: true` continuam recebendo-a.
         isca = ""
-        if com_oferta and template.get("isca_penultimo", True):
+        if com_oferta and template.get("legacy_isca_penultimo", False):
             isca = tx.get("isca") or _pick(oferta.get("iscas") or [], i)
             if isca:
                 points[-1] = f"{points[-1]}\n\n{isca}"
 
         cta_legenda = ""
         if com_oferta:
-            cta_legenda = tx.get("cta_legenda") or _pick(oferta.get("legenda_ctas") or [], i)
+            escrito_legenda = tx.get("cta_legenda", "")
+            cta_legenda = (
+                escrito_legenda
+                if _aponta_pra_oferta(escrito_legenda, oferta)
+                else _pick(oferta.get("legenda_ctas") or [], i)
+            )
 
-        needed = len(points) + (2 if cta else 1)  # capa + itens + (cta)
+        qa = content_engine.evaluate_post(
+            {
+                "title": tx["title"],
+                "points": points,
+                "engagement_hook": engagement_hook,
+                "engagement_kind": engagement_kind,
+                "cta": cta,
+                "caption": tx["caption"] or tx["title"],
+                "engagement_cta": engagement_cta,
+                "cta_legenda": cta_legenda,
+            },
+            template,
+            guide,
+        )
+        if qa["status"] == "descartar":
+            motivo = ", ".join(qa["hard_fail"] or qa["warnings"])
+            print(f"  x versao {i+1}: descartada pelo motor ({motivo or 'score baixo'}; "
+                  f"score {qa['score']}).")
+            continue
+
+        needed = (
+            int(bool(template.get("capa", True)))
+            + len(points)
+            + int(bool(engagement_hook))
+            + int(bool(cta))
+        )
         chosen = selector.select_n(images, needed, rng)
 
         ts = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -175,24 +328,41 @@ def generate(
         post_dir = out_root / post_id
 
         files = compose.render_replica(
-            chosen, tx["title"], points, cta, settings, post_dir
+            chosen, tx["title"], points, cta, settings, post_dir,
+            engagement_hook=engagement_hook,
+            engagement_kind=engagement_kind,
+            engagement_after=int(template.get("engagement_after", 2)),
+            include_title=bool(template.get("capa", True)),
         )
 
-        caption = build_caption(tx["caption"] or tx["title"], tx["hashtags"], cta_legenda)
+        caption = build_caption(
+            tx["caption"] or tx["title"],
+            tx["hashtags"],
+            cta_legenda,
+            engagement_cta,
+        )
         (post_dir / "caption.txt").write_text(caption, encoding="utf-8")
 
         meta = {
             "post_id": post_id,
             "template": nome,
+            "perfil": template.get("perfil", ""),
+            "reference_copy": tx.get("reference_copy", ""),
             "tema": template.get("tema", ""),
             "estilo": style_name,
             "estilo_pastas": [d.name for d in style_dirs],
             "origem": template.get("origem", {}),
             "title": tx["title"],
             "points": points,
+            "bonus": tx.get("bonus", ""),
+            "engagement_hook": engagement_hook,
+            "engagement_kind": engagement_kind,
+            "engagement_after": int(template.get("engagement_after", 2)),
             "cta": cta,
             "isca": isca,
             "cta_legenda": cta_legenda,
+            "engagement_cta": engagement_cta,
+            "qa": qa,
             "oferta": oferta.get("nome", "") if com_oferta else "",
             "caption": tx["caption"],
             "hashtags": tx["hashtags"],

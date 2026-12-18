@@ -14,10 +14,11 @@ origem:
   autor: "donwuin0"
 
 # A referência original terminava no último item, mas aqui o post fecha na
-# oferta (quiz do link da bio) — é o que faz o ICP clicar.
+# oferta (Método Cavaleiro Branco no link da bio) — é o que faz o ICP clicar.
 usar_cta: true
 oferta: true
-isca_penultimo: true
+engagement_slide: true
+engagement_after: 2
 
 replicas: 3
 slides:

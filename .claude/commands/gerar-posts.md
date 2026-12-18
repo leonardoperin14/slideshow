@@ -24,7 +24,7 @@ Se `$ARGUMENTS` estiver vazio, pergunte qual tema usar e liste as pastas em `ref
    ajustando `estilo`, `tema` e `referencia`. O `estilo` é o nome de uma pasta de imagens —
    rode `.venv/Scripts/python -m src.selector` para ver as disponíveis (em `styles/` e no
    `banco de imagems/`). Pode ser uma lista: `estilo: ["pinterest-anime", "pinterest-psicologia"]`.
-   Se o estilo não existir ou tiver poucas imagens (precisa de `itens + 2` por post), avise.
+   Se o estilo não existir ou tiver poucas imagens (precisa de `itens + 3` por post no roteiro completo), avise.
 
    Se o usuário mandar um **link** de post em vez de prints, use `/clonar-post <link>`.
 
@@ -38,27 +38,28 @@ Se `$ARGUMENTS` estiver vazio, pergunte qual tema usar e liste as pastas em `ref
        {
          "title": "frase de capa que anuncia a lista (curta e chamativa)",
          "points": ["item 1 (curto, ~3 linhas)", "item 2", "..."],
-         "cta": "chamada final pro quiz do link da bio (ver config/oferta.yaml)",
-         "isca": "uma linha no penúltimo slide que abre a curiosidade do teste",
+         "engagement_hook": "texto visível do slide 4, com compartilhamento indireto ou salvamento com motivo",
+         "engagement_kind": "share ou save",
+         "engagement_cta": "pergunta curta para a legenda",
+         "cta": "chamada final para o Método Cavaleiro Branco (ver config/oferta.yaml)",
          "caption": "legenda do post, 1-2 frases, sem hashtags",
-         "cta_legenda": "convite pro teste da bio, fecha a legenda",
+         "cta_legenda": "convite para o Método Cavaleiro Branco, fecha a legenda",
          "hashtags": ["#tag1", "#tag2"]
        }
      ]
    }
    ```
    Regras de escrita (IMPORTANTE):
-   - **O post existe pra gerar clique no link da bio** (quiz "Você é manipulável?",
-     que leva ao livro/curso). Leia `config/oferta.yaml`: o `cta` de cada post tem que
-     ser uma chamada pro teste do link da bio, no espírito dos exemplos de lá
-     (promessa do quiz + onde clicar + custo baixo: 2 minutos, 6 perguntas).
-     Se você escrever um CTA genérico ("me segue", "salva"), o `generate.py` troca
-     pelo da oferta. Nunca prometa resultado do quiz que ele não entrega.
-   - O **penúltimo slide** (último item da lista) recebe uma **isca** de uma linha,
-     que abre a pergunta que só o teste responde. Você pode escrever no campo `isca`
-     do post; se deixar vazio, o sistema usa uma de `config/oferta.yaml`.
-   - A `caption` fecha com o convite pro teste (campo `cta_legenda`, ou o sistema
-     puxa de `legenda_ctas`). Não repita a mesma frase do CTA do slide.
+   - **O post existe para gerar interesse e clique no link da bio** para o Método
+     Cavaleiro Branco. Leia `config/oferta.yaml`: o `cta` deve mencionar o nome
+     do produto e deixar claro onde a pessoa encontra a oferta.
+   - O roteiro obrigatório é capa/hook, dois pontos, `engagement_hook` no slide 4,
+     restante dos pontos na mesma ordem da referência e CTA final.
+   - Use `engagement_kind: share` nas versões ímpares e `save` nas pares. O hook
+     de share deve dar um motivo para conferir com alguém, sem escrever "clique
+     para compartilhar". O hook de save deve explicar para que consultar depois.
+   - `bonus` é somente legado. `engagement_cta` fica na legenda e não substitui
+     o texto visível do slide 4.
    - Português do Brasil, frases curtas, diretas e específicas.
    - TEXTO LIMPO: evite aspas (`" "`), travessões (`—`, `-`) e reticências. Prefira frases
      corridas com vírgula. Ex.: em vez de `"Você exagera" — pra te invalidar`, escreva
@@ -66,6 +67,11 @@ Se `$ARGUMENTS` estiver vazio, pergunte qual tema usar e liste as pastas em `ref
    - Sem numeração dentro do texto (o sistema adiciona "1.", "2." sozinho).
    - Sem emojis no `title` e nos `points` (podem ir no `cta`/`caption`).
    - O número no `title` (ex.: "6 sinais") DEVE bater com a quantidade de `points`.
+   - Antes de escrever, consulte `config/content_engine.yaml`: ele é a fonte das regras
+     de padrão e descarte. Priorize promessa específica, comportamento observável e
+     itens de 8–12 palavras; descarte capa genérica, texto longo, certeza clínica e CTA precoce.
+   - Preserve as mesmas ideias e a mesma ordem da referência. Varie a redação,
+     exemplos e pequenos detalhes entre versões, sem trocar o conteúdo central.
 
 4. **Renderizar**: rode
    `.venv/Scripts/python -m src.generate --template config/template_<tema>.yaml --content content/<tema>.json`

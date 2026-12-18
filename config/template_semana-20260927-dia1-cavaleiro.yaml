@@ -1,0 +1,18 @@
+nome: "semana-20260927-dia1-cavaleiro-branco"
+perfil: "@cavaleiro_branco4"
+tema: "leitura de pessoas, presença, manipulação e limites"
+contexto: >
+  Baseie a copy nos posts próprios de maior alcance, preservando as ideias e a
+  ordem do post-base. Reescreva com frases curtas, observáveis e sem atribuir
+  intenção ou mentira a um gesto isolado. CTA final: dor real, reconhecimento
+  ou proteção, Método Cavaleiro Branco e link da bio.
+estilo: "pinteres-arte-vitoriana"
+slides:
+  min: 4
+  max: 6
+engagement_slide: true
+engagement_after: 2
+hashtags_base: ["#psicologia", "#comportamento", "#autoconhecimento", "#fyp"]
+oferta: true
+ctas: []
+idioma: "pt-BR"

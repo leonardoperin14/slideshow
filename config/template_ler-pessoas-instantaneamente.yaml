@@ -1,0 +1,38 @@
+# Posts novos baseados no formato do carrossel do @donwuin0.
+nome: "ler-pessoas-instantaneamente"
+
+tema: "sinais comportamentais que ajudam a ler pessoas sem adivinhar intenções"
+
+contexto: >
+  Carrossel de psicologia e comportamento para TikTok. Tom observador, direto e
+  instigante, falando com "você" e descrevendo comportamentos de terceiros.
+  Cada item é uma observação específica e curta sobre algo que pode ser visto
+  numa conversa, sem diagnósticos, certezas absolutas ou promessas sobrenaturais.
+  Texto novo em português do Brasil.
+
+estilo: "pinteres-arte-vitoriana"
+
+referencia: "tiktok-donwuin0-7664816241609149726"
+origem:
+  url: "https://www.tiktok.com/@donwuin0/photo/7664816241609149726?_r=1&_t=ZS-99RRtbiIRO8&image_index=1"
+  autor: "donwuin0"
+
+replicas: 3
+
+# A referência tem capa + 5 itens. A geração acrescenta o CTA da oferta.
+slides:
+  min: 5
+  max: 5
+
+# Hook de engajamento visível no slide 4.
+engagement_slide: true
+engagement_after: 2
+
+hashtags_base: ["#psicologia", "#lerpessoas", "#comportamento", "#linguagemcorporal", "#fyp"]
+
+oferta: true
+usar_cta: true
+ctas: []
+
+musica: "Mysterious and sad BGM"
+idioma: "pt-BR"

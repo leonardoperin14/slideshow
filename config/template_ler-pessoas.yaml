@@ -26,10 +26,12 @@ slides:
   min: 5
   max: 5
 
+engagement_slide: true
+engagement_after: 2
+
 hashtags_base: ["#psicologia", "#lerpessoas", "#comportamento", "#linguagemcorporal", "#fyp"]
 
 oferta: true
-isca_penultimo: true
 ctas: []
 
 musica: "liquid smooth - militantangel.exe"

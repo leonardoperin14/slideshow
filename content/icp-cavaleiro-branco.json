@@ -1,0 +1,84 @@
+{
+  "posts": [
+    {
+      "title": "Como ler alguém em menos de 1 minuto",
+      "points": [
+        "Quem se veste de forma chamativa geralmente está buscando atenção.",
+        "Quem fala devagar geralmente é a pessoa mais calculista.",
+        "Quem está sempre fazendo piadas geralmente é o mais perigoso.",
+        "Quem fala demais geralmente é quem tem a mentalidade mais fraca.",
+        "Quem evita contato visual geralmente está escondendo alguma coisa."
+      ],
+      "bonus": "Confira as contas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "engagement_cta": "Comenta qual desses sinais você já percebeu em alguém.",
+      "cta": "Conheça o Método Cavaleiro Branco no link da bio.",
+      "caption": "A pessoa escolhe as palavras. O ritmo e o comportamento entregam o resto.",
+      "cta_legenda": "Conheça o Método Cavaleiro Branco no link da bio.",
+      "hashtags": ["#psicologia", "#lerpessoas", "#comportamento", "#fyp"]
+    },
+    {
+      "title": "Como perceber uma manipulação em menos de 1 minuto",
+      "points": [
+        "Quem muda sua pergunta para outra mais fácil geralmente foge da resposta.",
+        "Quem concorda rápido demais geralmente quer baixar sua guarda.",
+        "Quem transforma seu limite em exagero geralmente quer que você recue.",
+        "Quem te apressa para decidir geralmente não quer que você pense.",
+        "Quem diz fazer tudo pelo seu bem geralmente quer controlar o resultado."
+      ],
+      "bonus": "Salve este post e compare a próxima conversa antes de responder.",
+      "engagement_cta": "Comenta qual desses sinais aparece mais nas suas conversas.",
+      "cta": "Acesse o Método Cavaleiro Branco pelo link da bio.",
+      "caption": "Manipulação raramente começa com uma ordem. Começa fazendo você duvidar da própria leitura.",
+      "cta_legenda": "Acesse o Método Cavaleiro Branco pelo link da bio.",
+      "hashtags": ["#psicologia", "#manipulacao", "#comportamento", "#fyp"]
+    },
+    {
+      "title": "Como saber quem respeita você de verdade",
+      "points": [
+        "Quem aceita seu não sem mudar o tratamento geralmente respeita você.",
+        "Quem só é gentil quando precisa geralmente está negociando atenção.",
+        "Quem lembra do que você disse geralmente escuta antes de responder.",
+        "Quem faz piada com sua insegurança geralmente encontrou seu ponto fraco.",
+        "Quem comemora sua conquista sem competir geralmente não precisa diminuir você."
+      ],
+      "bonus": "Compartilhe com alguém que confunde educação com respeito.",
+      "engagement_cta": "Comenta qual atitude pequena mais revela o caráter de alguém.",
+      "cta": "Método Cavaleiro Branco no link da bio: comece hoje.",
+      "caption": "Respeito não aparece no discurso. Aparece na reação da pessoa quando você coloca um limite.",
+      "cta_legenda": "Método Cavaleiro Branco no link da bio: comece hoje.",
+      "hashtags": ["#psicologia", "#respeito", "#relacionamentos", "#fyp"]
+    },
+    {
+      "title": "Como manter o controle quando tentam te provocar",
+      "points": [
+        "Quem te interrompe no momento certo geralmente quer escolher o rumo da conversa.",
+        "Quem te chama de sensível geralmente percebeu que acertou o ponto.",
+        "Quem exige resposta imediata geralmente quer uma reação emocional.",
+        "Quem muda o assunto para sua reação geralmente perdeu o argumento.",
+        "Quem provoca e depois sorri geralmente quer negar a própria intenção."
+      ],
+      "bonus": "Salve e releia antes de entrar na próxima discussão.",
+      "engagement_cta": "Comenta qual reação você mais reconhece quando alguém te provoca.",
+      "cta": "Aprenda a se posicionar melhor com o Método Cavaleiro Branco.",
+      "caption": "A provocação só funciona quando consegue escolher sua reação por você.",
+      "cta_legenda": "Aprenda a se posicionar melhor com o Método Cavaleiro Branco.",
+      "hashtags": ["#psicologia", "#conflito", "#autocontrole", "#fyp"]
+    },
+    {
+      "title": "Como perceber o ponto fraco que usam contra você",
+      "points": [
+        "Quem elogia sua pressa geralmente quer que você decida sem pensar.",
+        "Quem oferece ajuda antes de você pedir geralmente espera cobrar depois.",
+        "Quem lembra um favor antigo geralmente prepara uma nova cobrança.",
+        "Quem diz que ninguém te entende geralmente quer te afastar dos outros.",
+        "Quem te culpa por se proteger geralmente quer acesso demais."
+      ],
+      "bonus": "Comenta qual desses sinais alguém já usou com você.",
+      "engagement_cta": "Compartilha com alguém que precisa reconhecer esse padrão.",
+      "cta": "Descubra o Método Cavaleiro Branco no link da bio.",
+      "caption": "Seu ponto fraco vira ferramenta quando outra pessoa aprende a prever sua reação.",
+      "cta_legenda": "Descubra o Método Cavaleiro Branco no link da bio.",
+      "hashtags": ["#psicologia", "#manipulacao", "#autoconhecimento", "#fyp"]
+    }
+  ]
+}

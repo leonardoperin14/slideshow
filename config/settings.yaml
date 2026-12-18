@@ -5,20 +5,24 @@ canvas:
   height: 1920
 
 fonts:
-  # "auto" resolve uma fonte do Windows automaticamente (Segoe UI / Arial).
+  # "auto" resolve uma fonte regular do Windows (Arial / Segoe UI).
   # Ou aponte para um .ttf em assets/fonts/ (por papel: title/point/cta).
   title: auto
   point: auto
+  engagement: auto
   cta: auto
 
 text:
-  title_max_size: 96    # capa (título da lista)
-  title_min_size: 46
-  point_max_size: 84    # itens numerados
-  point_min_size: 40
-  cta_max_size: 88
-  cta_min_size: 42
-  margin: 90            # margem lateral do texto (px)
+  title_max_size: 84    # capa (título da lista)
+  title_min_size: 48
+  point_max_size: 78    # itens numerados
+  point_min_size: 44
+  engagement_max_size: 70
+  engagement_min_size: 42
+  cta_max_size: 54
+  cta_min_size: 32
+  margin: 200           # zona segura simétrica para os controles laterais
+  right_margin: 200     # mantém o bloco centralizado e longe dos ícones
   text_color: [255, 255, 255]
   shadow_color: [0, 0, 0]   # cor da sombra/contorno
 

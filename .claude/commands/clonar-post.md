@@ -79,24 +79,27 @@ usuário e peça os prints.
 Se existir, leia esse arquivo, pule para o passo 3 e não abra os slides: a
 referência já foi decodificada numa rodada anterior.
 
-Se não existir, **nunca dê Read no slide cru** (~2.800 tokens cada). Gere as
-miniaturas primeiro:
+Se não existir, **nunca dê Read no slide cru sem necessidade** (~2.800 tokens
+cada). Gere as miniaturas primeiro:
 ```
 .venv/Scripts/python -m src.thumbs references/<slug> --amostra
 ```
-`--amostra` traz capa, meio e último — quase sempre basta, porque o que interessa
-é o FORMATO, não o texto dos itens (que você não vai copiar de qualquer jeito).
-Só rode sem `--amostra` se a estrutura ainda estiver ambígua depois disso.
+`--amostra` serve para entender a composição rapidamente. Depois, gere e leia
+**todas** as miniaturas para transcrever cada ideia e manter a ordem do conteúdo;
+abra o slide original apenas quando a miniatura não permitir ler uma frase.
 Dê Read nos arquivos de `references/<slug>/_thumbs/`.
 
 Anote num resumo curto para o usuário:
 - **formato**: capa com número na frase? lista numerada? quantos itens?
 - **tom e pessoa**: acusatório, didático, provocativo? fala "você" ou "a pessoa"?
+- **conteúdo na ordem**: resumo fiel de cada item numerado e do hook extra, sem
+  trocar a sequência.
 - **tamanho das frases**: quantas palavras por slide, em média.
 - **CTA final**: o que pede (seguir/salvar/comentar)?
 - **tema exato** e a **legenda/hashtags** (estão no `source.json`).
 
-Essa estrutura é o molde das cópias. O que se copia é o FORMATO, nunca as frases.
+Essa estrutura e a ordem das ideias são o molde das cópias. Reescreva as frases,
+mas não troque o conteúdo central.
 
 Terminou de decodificar? Grave o resumo em `references/<slug>/formato.md` (nº de
 itens, tom, tamanho das frases, tipo de fecho, total de slides). Da próxima vez
@@ -109,7 +112,7 @@ Liste o que existe:
 ```
 Se o usuário não passou o estilo, mostre a lista e pergunte qual usar (pode ser mais de
 um; nesse caso o `estilo` vira uma lista no YAML). Confirme que o estilo tem imagens
-suficientes: são `itens + 2` slides por post.
+suficientes: são `itens + 3` slides por post no roteiro completo (capa, hook e CTA).
 
 ### 4. Criar o template
 Escreva `config/template_<slug>.yaml` (baseie-se em `config/template_exemplo.yaml`):
@@ -125,33 +128,43 @@ origem:
   autor: "<autor do source.json>"
 replicas: <quantidade>
 slides: {min: <n_itens>, max: <n_itens>}   # mesma contagem da referência
+engagement_slide: true                     # hook visível no slide 4
+engagement_after: 2
 hashtags_base: [...]                        # adapte as do original ao tema
-oferta: true                                # CTA final vem de config/oferta.yaml
-isca_penultimo: true
+oferta: true                                # ou caminho para oferta própria do nicho
 ctas: []                                    # ignorado com a oferta ativa
 musica: "<musica_original do source.json, se houver>"
 idioma: "pt-BR"
 ```
 
 ### 5. Escrever as cópias
+Antes de escrever, consulte `config/content_engine.yaml`. Ele contém as regras
+observadas de gancho, tamanho, comportamento observável, CTA e descarte. Use-o
+para decidir o que replicar e o que rejeitar. Preserve as ideias e a ordem do
+conteúdo, mas reescreva as frases e o CTA e use arte própria.
+
 Gere N versões DIFERENTES em `content/<slug>.json`:
 ```json
-{"posts": [{"title": "...", "points": ["..."], "isca": "...", "cta": "...",
-            "caption": "...", "cta_legenda": "...", "hashtags": ["#tag"]}]}
+{"posts": [{"title": "...", "points": ["..."],
+            "engagement_hook": "...", "engagement_kind": "share ou save",
+            "engagement_cta": "...", "cta": "...", "caption": "...",
+            "cta_legenda": "...", "hashtags": ["#tag"]}]}
 ```
 Regras (IMPORTANTES):
-- **O CTA nunca se clona do original.** O último slide sempre fecha na oferta da casa:
-  o quiz "Você é manipulável?" do link da bio (`config/oferta.yaml`). Mesmo que a
-  referência termine sem CTA ou peça "me segue", aqui o post termina no teste.
-  O `generate.py` troca automaticamente qualquer CTA genérico.
-- O **penúltimo slide** leva uma **isca** de uma linha (campo `isca`) que abre a
-  pergunta que só o teste responde. Vazio = o sistema usa uma de `config/oferta.yaml`.
-- A legenda fecha com o convite pro teste (`cta_legenda`, ou o sistema puxa de
-  `legenda_ctas`), com frase diferente da do slide.
-- Mesmo formato do original, **texto 100% novo**: ângulos, exemplos e palavras suas.
-  Nenhuma frase do original pode aparecer, nem parafraseada quase igual.
-- Cada uma das N versões cobre um recorte diferente do tema (nada de repetir item
-  entre versões).
+- **O CTA nunca se clona do original.** O último slide sempre fecha na oferta da
+  casa: o Método Cavaleiro Branco do link da bio (`config/oferta.yaml`). Mesmo que
+  a referência termine sem CTA ou peça "me segue", aqui o post termina no produto.
+  O `generate.py` troca automaticamente qualquer CTA que não mencione o produto.
+- O roteiro é capa/hook, dois itens, `engagement_hook` no slide 4, restante dos
+  itens na mesma ordem da referência e CTA final.
+- Use `engagement_kind: share` nas versões ímpares e `save` nas pares. Share deve
+  induzir uma conferência com alguém sem escrever "clique para compartilhar";
+  save deve explicar o motivo para consultar o post depois.
+- `bonus` e `bonus_after` são campos legados. `engagement_cta` fica na legenda.
+- Preserve as mesmas ideias e a mesma ordem da referência. Varie redação,
+  exemplos e pequenos detalhes, sem trocar o conteúdo central.
+- Cada versão pode variar a redação e os exemplos, mas não pode trocar a ideia
+  nem a posição de um item da referência.
 - Português do Brasil, frases curtas, diretas e específicas.
 - TEXTO LIMPO: sem aspas, travessões ou reticências. Use vírgula.
 - Sem numeração dentro dos `points` (o sistema põe "1.", "2." sozinho).

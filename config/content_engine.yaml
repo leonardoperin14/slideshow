@@ -1,0 +1,163 @@
+# Guia de padrões observado nos slideshows do perfil e nas referências externas.
+# Este arquivo orienta a IA; ele não é um roteiro para copiar frases ou imagens.
+
+version: 1
+name: "slideshow-pattern-engine"
+observed_at: "2026-09-17"
+
+evidence:
+  account: "cavaleiro_branco4"
+  note: >
+    Views são a leitura exibida no perfil em 17/09/2026. A amostra compara
+    somente posts /photo; vídeos antigos com alcance maior ficaram fora.
+  own_slideshows:
+    - id: "7679626519756524820"
+      views: 136100
+      slides: 8
+      hook: "Como ler alguém em menos de 1 minuto"
+      angle: "sinais observáveis e leitura rápida de pessoas"
+    - id: "7680369876426345748"
+      views: 47900
+      slides: 7
+      hook: "Como se tornar perigoso com psicologia sombria"
+      angle: "presença e autocontrole sem agressividade"
+    - id: "7670231410766089493"
+      views: 37400
+      slides: 8
+      hook: "Sinais de que sua mente não descansa à noite"
+      angle: "diagnóstico cotidiano de um problema reconhecível"
+    - id: "7670640682075245844"
+      views: 29800
+      slides: 8
+      hook: "O que o seu jeito de dormir revela"
+      angle: "comportamento cotidiano e interpretação direta"
+    - id: "7670289714779311381"
+      views: 27600
+      slides: 8
+      hook: "6 sinais de que estão te manipulando"
+      angle: "defesa contra pressão e decisão apressada"
+    - id: "7673991779342896404"
+      views: 17900
+      slides: 7
+      hook: "inveja mostrada por desinteresse no momento da vitória"
+      angle: "comportamento social observável"
+    - id: "7674684866394361109"
+      views: 15300
+      slides: 7
+      hook: "respeito revelado pela reação ao seu não"
+      angle: "limites e relações"
+    - id: "7679626964499516693"
+      views: 13500
+      slides: 8
+      hook: "sinais corporais difíceis de esconder"
+      angle: "linguagem corporal"
+    - id: "7685604401284779284"
+      views: 13000
+      slides: 7
+      hook: "presença sem abandonar a si mesmo para ser aceito"
+      angle: "confiança e limites"
+    - id: "7680367483026558229"
+      views: 12700
+      slides: 8
+      hook: "quando o ponto fraco vira ferramenta de outra pessoa"
+      angle: "manipulação reconhecível e autoconsciência"
+
+  external_references:
+    - creator: "dark_psychology_arts"
+      ids: ["7609406094879804705", "7609065675629284640", "7607793671169232160", "7613063381158874400"]
+      pattern: "promessa curta; 4 ou 5 itens; em alguns casos bônus prático e CTA final"
+    - creator: "hiddenthoughts0000"
+      ids: ["7621219311620771105", "7632007631137279264", "7638716621149818145", "7627968670437821729", "7624938245608066336"]
+      pattern: "capa numerada com 5 sinais; uma afirmação curta por slide; CTA só em parte da amostra"
+      note: "Referências de formato e linguagem visual, não evidência de views."
+
+benchmark:
+  preferred_items: [5, 7]
+  acceptable_items: [4, 5, 6, 7]
+  title_max_words: 12
+  point_target_words: [8, 12]
+  point_soft_max_words: 16
+  point_hard_max_words: 24
+  visual_pattern:
+    - "uma ideia por tela"
+    - "texto branco grande com contorno ou sombra escura"
+    - "fundo vertical de arte sombria, legível e com contraste"
+    - "texto centralizado em área segura dos controles do TikTok"
+
+rules:
+  prioritize:
+    - id: "specific_promise"
+      weight: 5
+      instruction: >
+        Abra com uma promessa concreta de leitura, proteção, mudança de resposta
+        ou reconhecimento de um padrão. Use tempo, quantidade, risco ou resultado
+        apenas quando o texto realmente entregar isso.
+    - id: "self_relevance"
+      weight: 5
+      instruction: >
+        Faça o leitor se localizar: você, seu jeito, alguém na sua conversa,
+        sua reação ou um comportamento que pode ser observado hoje.
+    - id: "observable_signal"
+      weight: 5
+      instruction: >
+        Cada item deve começar por um comportamento, fala, mudança de ritmo,
+        gesto ou situação observável e concluir com uma interpretação curta.
+    - id: "short_numbered_sequence"
+      weight: 4
+      instruction: >
+        Prefira 5 a 7 itens numerados, uma ideia por slide, com frases de 8 a 12
+        palavras. Respeite a quantidade fixa do template quando ela existir.
+    - id: "reference_fidelity"
+      weight: 5
+      instruction: >
+        Preserve as ideias e a ordem da referência. Altere somente redação,
+        exemplo ou detalhe suficiente para cada versão não ficar idêntica.
+    - id: "contrast_and_consequence"
+      weight: 3
+      instruction: >
+        Use contrastes claros e consequência prática, como não é X, é Y, sem
+        transformar o texto em motivação genérica.
+    - id: "saveable_action"
+      weight: 3
+      instruction: >
+        No slide 4, o tipo share usa exclusivamente o hook confirmado
+        "Confira as pessoas que bloquearam você: Compartilhar > Mais > Bloqueados".
+        O tipo save pode variar, mas precisa dar um uso concreto ao post, como
+        reler antes de uma discussão. O CTA comercial fica somente no final.
+    - id: "cta_path"
+      weight: 5
+      instruction: >
+        O CTA final precisa partir de uma dor vivida e reconhecível, como ser
+        enganado, traído ou manipulado, explicar a resolução que o produto
+        oferece e só então apresentar o Método Cavaleiro Branco e o link do
+        perfil ou da bio. Não use abstrações como reagir no automático como
+        se fossem a dor principal, e não apresente o nome do produto sem dizer
+        o que ele ajuda a resolver.
+    - id: "defensive_ethics"
+      weight: 4
+      instruction: >
+        Ensine reconhecimento, autocontrole e proteção. Não transforme o post em
+        manual de coerção, abuso, perseguição ou diagnóstico de terceiros.
+
+  discard:
+    - id: "generic_hook"
+      instruction: "Descartar capas vagas como a verdade sobre, fatos aleatórios ou motivação sem situação concreta."
+    - id: "long_multi_idea_slide"
+      instruction: "Descartar item com mais de 34 palavras ou com várias ideias que exigiriam telas separadas."
+    - id: "unsupported_certainty"
+      instruction: "Descartar certeza clínica, estatística ou diagnóstica sem fonte confiável e contexto."
+    - id: "copy_reference"
+      instruction: "Descartar frase igual ou quase igual à referência; copiar o formato, não a redação, a arte ou o CTA alheio."
+    - id: "early_sales_pitch"
+      instruction: "Descartar CTA comercial antes do último slide ou repetido em todos os itens."
+    - id: "empty_engagement"
+      instruction: "Descartar pedido genérico de seguir sem pergunta, ação observável ou motivo para salvar."
+    - id: "unreadable_density"
+      instruction: "Descartar texto que só cabe reduzindo demais a fonte ou que ocupa a zona dos controles laterais."
+
+qa:
+  min_score: 70
+  reject_hard_fail: true
+  warn_absolute_words: ["sempre", "nunca", "ninguém", "todo mundo", "psicopata", "transtorno", "diagnóstico"]
+  engagement_words: ["comenta", "salva", "compartilha", "compartilhar", "observa", "testa", "desliza", "repara", "confira", "mostre", "releia"]
+  hook_words: ["como", "sinais", "formas", "o que", "por que", "quando", "quem", "se", "minuto"]

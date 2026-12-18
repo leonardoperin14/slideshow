@@ -1,0 +1,79 @@
+{
+  "posts": [
+    {
+      "title": "Como ler alguém em menos de 1 minuto",
+      "points": [
+        "Quem se veste de forma chamativa geralmente está buscando atenção.",
+        "Quem fala devagar geralmente é a pessoa mais calculista.",
+        "Quem está sempre fazendo piadas geralmente é o mais perigoso.",
+        "Quem fala demais geralmente é quem tem a mentalidade mais fraca.",
+        "Quem evita contato visual geralmente está escondendo alguma coisa."
+      ],
+      "bonus": "Confira as contas que bloquearam você: Compartilhar > Mais > Bloqueados",
+      "cta": "Fique mais poderoso clicando no link da minha bio.",
+      "caption": "Comenta qual desses sinais você já percebeu em alguém.",
+      "cta_legenda": "Clique no link da bio para descobrir como ficar mais poderoso.",
+      "hashtags": ["#psicologia", "#lerpessoas", "#comportamento", "#fyp"]
+    },
+    {
+      "title": "Como ler alguém pelo corpo em menos de 1 minuto",
+      "points": [
+        "Quem aponta os pés para a saída geralmente quer ir embora.",
+        "Quem esconde as mãos geralmente está escondendo alguma coisa.",
+        "Quem sorri apenas com a boca geralmente está fingindo tranquilidade.",
+        "Quem copia sua postura geralmente quer ganhar sua aprovação.",
+        "Quem mantém o corpo distante geralmente não quer criar intimidade."
+      ],
+      "bonus": "Revise quem você silenciou: Perfil > Menu > Contas silenciadas",
+      "cta": "Veja no link da bio qual padrão de vulnerabilidade mais combina com você.",
+      "caption": "Comenta qual sinal corporal parece mais difícil de esconder.",
+      "cta_legenda": "O link da bio revela o padrão que mais influencia suas decisões.",
+      "hashtags": ["#linguagemcorporal", "#psicologia", "#lerpessoas", "#fyp"]
+    },
+    {
+      "title": "Como descobrir o caráter de alguém em menos de 1 minuto",
+      "points": [
+        "Quem trata o garçom pior que o chefe geralmente mostra seu verdadeiro caráter.",
+        "Quem fala mal de todos geralmente falará de você também.",
+        "Quem nunca elogia ninguém geralmente se sente ameaçado por quem admira.",
+        "Quem transforma seu limite em piada geralmente quer testar até onde você aguenta.",
+        "Quem só lembra de você quando precisa geralmente não valoriza sua presença."
+      ],
+      "bonus": "Escolha quem pode comentar: Perfil > Menu > Privacidade > Comentários",
+      "cta": "Faça o teste do link da bio e descubra onde você baixa a guarda.",
+      "caption": "Comenta qual atitude pequena mais revela o caráter de alguém.",
+      "cta_legenda": "Faça o teste no link da bio e veja qual comportamento mais te convence.",
+      "hashtags": ["#psicologia", "#carater", "#comportamento", "#fyp"]
+    },
+    {
+      "title": "Como entender quando alguém está perdendo o controle",
+      "points": [
+        "Quem sorri quando é contrariado geralmente está escondendo raiva.",
+        "Quem muda de assunto rapidamente geralmente encontrou o ponto que quer esconder.",
+        "Quem responde outra pergunta geralmente não quer responder a sua.",
+        "Quem aumenta a voz geralmente já perdeu o argumento.",
+        "Quem fica em silêncio encarando geralmente calcula o próximo passo."
+      ],
+      "bonus": "Salve este post e observe qual sinal aparece primeiro na próxima conversa.",
+      "cta": "O teste no link da bio mostra qual tipo de pressão mais te afeta.",
+      "caption": "Comenta qual reação você mais reconhece quando alguém perde o controle.",
+      "cta_legenda": "Descubra no link da bio qual pressão costuma mudar suas escolhas.",
+      "hashtags": ["#psicologia", "#comportamento", "#conflito", "#fyp"]
+    },
+    {
+      "title": "Como ler alguém pelo jeito de ouvir",
+      "points": [
+        "Quem interrompe para contar algo parecido geralmente só esperava sua vez.",
+        "Quem lembra detalhes antigos geralmente prestou atenção em você.",
+        "Quem olha o celular enquanto você fala geralmente já te descartou.",
+        "Quem completa sua frase geralmente ouviu o que queria ouvir.",
+        "Quem deixa o silêncio crescer geralmente quer que você fale demais."
+      ],
+      "bonus": "Fixe este post para comparar o próximo comportamento que você notar.",
+      "cta": "Descubra no link da bio por que algumas pessoas conseguem te conduzir facilmente.",
+      "caption": "Comenta qual desses jeitos de ouvir mais te incomoda.",
+      "cta_legenda": "Veja no link da bio por que certos silêncios fazem você se explicar demais.",
+      "hashtags": ["#psicologia", "#relacoes", "#comportamento", "#fyp"]
+    }
+  ]
+}

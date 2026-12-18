@@ -38,14 +38,20 @@ referência nova, grave o `formato.md` para a próxima vez sair de graça.
 
 ## Coisas que só se descobrem lendo o código
 
-- **`generate.py` troca o seu CTA.** Com a oferta ativa, qualquer CTA que não
-  contenha `bio`, `teste`, `quiz` ou `link` é substituído pelo de
-  `config/oferta.yaml`. Se quiser CTA próprio, cite uma dessas palavras.
-- **A isca é concatenada no ÚLTIMO item**, com `\n\n` na frente. Em referência de
-  dois blocos isso vira um terceiro bloco e a fonte encolhe: deixe o último
-  `point` curto.
-- **Total de slides = itens + 2** (capa + itens + CTA). Sem CTA (`usar_cta: false`),
-  itens + 1.
+- **`generate.py` troca o CTA antigo.** Com a oferta ativa, qualquer CTA que
+  não mencione o produto atual é substituído pelo de `config/oferta.yaml`.
+- **O roteiro novo é fixo:** capa/hook, dois itens, `engagement_hook` no slide 4,
+  restante dos itens na ordem da referência e CTA final.
+- **A `engagement_cta` vai para a legenda**; o texto visível do slide 4 fica em
+  `engagement_hook`, com `engagement_kind: share` ou `save`.
+- **`share` é estrito:** usa somente `Confira as pessoas que bloquearam você:
+  Compartilhar > Mais > Bloqueados`. `save` pode variar, mas precisa dizer
+  para que usar o post depois.
+- **CTA final é obrigatório em quatro partes:** dor real (ser enganado, traído
+  ou manipulado), resolução, produto e link do perfil/bio. Só mencionar
+  “reagir no impulso”, o produto ou a bio não valida o CTA.
+- **`bonus`/`bonus_after` são legados.** Posts novos devem usar `engagement_hook`.
+- **Total de slides = capa + itens + hook de engajamento + CTA** quando todos estão ativos.
 - **Numeração é automática.** Não escreva "1." dentro dos `points`.
 - **A fonte não renderiza emoji** nos slides (vira caractere vazio). Emoji só em
   `caption` e `cta_legenda`. Também evite aspas, travessão e reticências.

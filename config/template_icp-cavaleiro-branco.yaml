@@ -1,0 +1,41 @@
+# Conteúdo para o ICP: quem quer parar de reagir no automático e reconhecer
+# influência, pressão e desrespeito antes de ceder.
+
+nome: "icp-cavaleiro-branco"
+
+tema: "ler pessoas, reconhecer manipulação e se posicionar melhor"
+
+contexto: >
+  Falar com pessoas que percebem que cedem demais, entram em discussões ruins
+  ou só entendem a intenção do outro tarde demais. Tom observador, seco e
+  instigante. A capa deve abrir uma lacuna de curiosidade com uma promessa
+  curta. Os cinco itens devem seguir o padrão Quem faz X geralmente Y, usando
+  comportamentos observáveis e conclusões diretas. O slide 4 deve trazer um
+  hook de compartilhamento indireto ou salvamento com motivo concreto.
+  Português do Brasil.
+
+estilo: "pinteres-arte-vitoriana"
+
+referencia: "tiktok-dark-psychology-arts-7609406094879804705"
+
+origem:
+  url: "https://www.tiktok.com/@dark_psychology_arts/photo/7609406094879804705"
+  autor: "dark_psychology_arts"
+
+replicas: 5
+
+slides:
+  min: 5
+  max: 5
+
+engagement_slide: true
+engagement_after: 2
+
+hashtags_base: ["#psicologia", "#manipulacao", "#comportamento", "#autoconhecimento", "#fyp"]
+
+oferta: true
+ctas: []
+
+musica: "Mysterious and sad BGM"
+
+idioma: "pt-BR"

@@ -1,0 +1,19 @@
+nome: "semana-20260927-dia1-psicologia-fatale"
+perfil: "@psicologiafatale"
+tema: "confiança, leitura de conversas, intimidação e manipulação"
+contexto: >
+  Use posts de referência como matriz e preserve a ordem das ideias úteis.
+  Oriente para reconhecimento e autoproteção, não para ensinar manipulação.
+  Português do Brasil, tom analítico, frases curtas e sem certeza baseada em
+  um gesto isolado. CTA final: dor real, resolução, Método Cavaleiro Branco e
+  link da bio.
+estilo: "patrick-jane-pinterest"
+slides:
+  min: 4
+  max: 6
+engagement_slide: true
+engagement_after: 2
+hashtags_base: ["#psicologia", "#comportamento", "#autoprotecao", "#fyp"]
+oferta: true
+ctas: []
+idioma: "pt-BR"

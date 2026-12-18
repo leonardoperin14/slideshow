@@ -80,8 +80,8 @@ Os carrosséis saem em `output/para_revisar/<post_id>/` (`slide_01.jpg` … +
 7. Postar         Studio, Zernio ou zip   export / navegador / API
 ```
 
-Total de slides = **itens + 2** (capa + itens + CTA). Sem CTA
-(`usar_cta: false` no template) = itens + 1.
+O roteiro novo é **capa/hook + dois itens + hook de engajamento + itens
+restantes + CTA**. Sem CTA (`usar_cta: false`), o último slide é o último item.
 
 A numeração (`1.`, `2.`) é automática. Não escreva número dentro dos `points`.
 
@@ -109,9 +109,24 @@ Confira o que existe:
 .venv\Scripts\python -m src.selector
 ```
 
-Precisa de pelo menos `itens + 2` imagens por post. Formatos: jpg, png, webp, jfif.
+Precisa de pelo menos `itens + 3` imagens por post no roteiro completo (capa,
+itens, hook de engajamento e CTA). Formatos: jpg, png, webp, jfif.
 
 ## Uso no dia a dia
+
+### Motor de padrões e descarte
+
+O arquivo `config/content_engine.yaml` concentra os padrões observados nos
+slideshows com melhor desempenho do perfil e nas referências externas. Ele é
+usado em dois pontos:
+
+- `src.variations` inclui as regras no contexto da IA, pedindo texto novo e
+  evitando copiar frases, imagens ou CTAs das referências;
+- `src.generate` atribui um score de qualidade e não grava candidatos com
+  estrutura quebrada, itens longos demais, repetições ou score abaixo do mínimo.
+
+O descarte é uma triagem automática, não uma aprovação editorial. O que passar
+continua em `output/para_revisar/` para conferência humana.
 
 ### 1. Pegar uma referência
 
@@ -158,13 +173,14 @@ nome: "meutema"
 tema: "o assunto das versões"
 contexto: >
   Tom, público e pessoa verbal.
-estilo: "teste"                 # pasta do banco
+estilo: "pinteres-arte-vitoriana" # pasta do banco
 referencia: "meutema"
 replicas: 3
 slides: {min: 5, max: 5}        # quantidade de ITENS (não de slides)
+engagement_slide: true          # hook visível no slide 4
+engagement_after: 2
 hashtags_base: ["#psicologia", "#fyp"]
-oferta: true                    # CTA final vem de config/oferta.yaml
-isca_penultimo: true
+oferta: true                    # ou caminho para oferta própria do nicho
 idioma: "pt-BR"
 ```
 
@@ -178,10 +194,12 @@ idioma: "pt-BR"
     {
       "title": "5 sinais de que...",
       "points": ["item curto", "outro item"],
-      "isca": "uma linha no último item, a pergunta que o CTA responde",
-      "cta": "Faz o teste do link da bio...",
+      "engagement_hook": "texto visível do slide 4, com ação indireta",
+      "engagement_kind": "share",
+      "engagement_cta": "pergunta curta para estimular comentários",
+      "cta": "Conheça o Método Cavaleiro Branco no link da bio",
       "caption": "legenda sem hashtag",
-      "cta_legenda": "convite pro teste, fecha a legenda",
+      "cta_legenda": "convite para o Método Cavaleiro Branco, fecha a legenda",
       "hashtags": ["#tag"]
     }
   ]
@@ -194,8 +212,16 @@ Regras que o renderizador assume:
 - Sem aspas, travessão ou reticências no texto do slide (a fonte não trata bem).
 - Sem emoji no `title` / `points` (a fonte vira caractere vazio). Emoji só em
   `caption` e `cta_legenda`.
-- Texto **novo**: copia-se o formato da referência, não as frases.
-- Cada versão cobre um recorte diferente do tema.
+- O slide 4 sempre usa `engagement_hook`; `bonus` é somente compatibilidade.
+- Quando `engagement_kind` é `share`, o hook é fixo: `Confira as pessoas que
+  bloquearam você: Compartilhar > Mais > Bloqueados`. Quando é `save`, o texto
+  pode variar, mas precisa dar um uso concreto para o post depois.
+- O CTA final precisa partir de uma dor real, como ser enganado, traído ou
+  manipulado, explicar a resolução, apresentar o produto e indicar o perfil/bio.
+  Um CTA que só diga “reagir no impulso”, o nome do produto e “link da bio” é
+  substituído pela oferta configurada.
+- Texto novo preserva as mesmas ideias e a mesma ordem da referência, com frases
+  e pequenos detalhes reescritos.
 
 ### 4. Renderizar
 
@@ -260,22 +286,22 @@ A API não escolhe faixa do catálogo; só `autoAddMusic` (TikTok decide) ou mud
 Todo post pode fechar na oferta da casa, num arquivo só: `config/oferta.yaml`.
 
 ```
-slideshow  →  link da bio  →  quiz / captura  →  produto
+slideshow  →  link da bio  →  Método Cavaleiro Branco
 ```
 
 | onde | o que entra | campo |
 |---|---|---|
-| último slide | chamada para o teste | `ctas` |
-| penúltimo (último item) | isca de uma linha | `iscas` |
-| legenda | convite antes das hashtags | `legenda_ctas` |
+| último slide | chamada para o Método Cavaleiro Branco | `ctas` |
+| slide 4 | hook de compartilhamento indireto ou salvamento | `engagement_hook` + `engagement_kind` |
+| legenda | engajamento + convite antes das hashtags | `engagement_cta` + `legenda_ctas` |
 
-Com a oferta ligada, `generate.py` **troca** qualquer CTA que não contenha
-`bio`, `teste`, `quiz` ou `link`. Para CTA próprio, use uma dessas palavras —
-ou desligue no template: `oferta: false` (e `isca_penultimo: false` se quiser
-só tirar a isca).
+Com a oferta ligada, `generate.py` **troca** qualquer CTA que não mencione o
+produto atual. Para posts novos, escreva `Método Cavaleiro Branco` no CTA, ou
+desligue no template: `oferta: false`.
 
-A isca é concatenada no **último item** com `\n\n`. Se a referência já tem dois
-blocos nesse slide, deixe o último `point` curto para a fonte não encolher.
+`oferta: caminho/para/oferta.yaml` permite usar uma oferta própria por nicho;
+`oferta: true` continua usando `config/oferta.yaml`. `bonus`, `bonus_after` e
+`isca` ficam disponíveis apenas para compatibilidade com conteúdo antigo.
 
 ## Tratamento da imagem de fundo
 

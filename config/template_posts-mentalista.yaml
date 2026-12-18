@@ -1,0 +1,32 @@
+# Lote de posts para o fundo visual do Patrick Jane / The Mentalist.
+# O conteúdo é novo; o banco serve apenas como linguagem visual.
+nome: "posts-mentalista"
+
+tema: "leitura de sinais, limites e autocontrole em conversas difíceis"
+
+contexto: >
+  Carrossel de psicologia e comportamento para TikTok em português do Brasil.
+  Use tom observador, direto e sóbrio, com uma promessa concreta na capa.
+  Cada slide descreve um comportamento observável e uma interpretação prática,
+  sem diagnóstico, certeza absoluta ou incentivo à coerção. O fechamento deve
+  conectar reconhecimento de sinais e autocontrole ao Método Cavaleiro Branco.
+
+estilo: "mentalista-patrick-jane"
+
+replicas: 5
+
+slides:
+  min: 5
+  max: 5
+
+engagement_slide: true
+engagement_after: 2
+
+hashtags_base: ["#psicologia", "#comportamento", "#autocontrole", "#limites", "#fyp"]
+
+oferta: true
+usar_cta: true
+ctas: []
+
+musica: "Mysterious and sad BGM"
+idioma: "pt-BR"

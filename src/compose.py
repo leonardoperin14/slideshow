@@ -1,6 +1,10 @@
-"""Composição dos slides com Pillow: crop 'cover' para 1080x1920 e texto
-branco centralizado com SOMBRA/contorno (sem caixa). Todos os slides recebem
-texto: capa (título), itens numerados e CTA."""
+"""Composição dos slides com Pillow.
+
+O roteiro visual é: capa/hook, dois itens de conteúdo, hook de engajamento,
+restante do conteúdo e CTA final. O argumento ``bonus`` continua existindo
+como compatibilidade com chamadas antigas, mas posts novos usam
+``engagement_hook`` explicitamente.
+"""
 from __future__ import annotations
 
 import math
@@ -10,13 +14,12 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFont
 
-# Fontes comuns do Windows (fallback quando fonts=auto). Arial Bold primeiro:
-# visual "reto/limpo" tipo Helvetica, parecido com a referência.
+# Fontes comuns do Windows (fallback quando fonts=auto). A regular vem primeiro
+# para o traço reto e leve pedido para os novos slides.
 _WINDOWS_FONTS = [
-    "C:/Windows/Fonts/arialbd.ttf",   # Arial Bold
-    "C:/Windows/Fonts/ariblk.ttf",    # Arial Black (bem grosso)
-    "C:/Windows/Fonts/segoeuib.ttf",  # Segoe UI Bold
-    "C:/Windows/Fonts/arial.ttf",
+    "C:/Windows/Fonts/arial.ttf",     # Arial regular
+    "C:/Windows/Fonts/segoeui.ttf",   # Segoe UI regular
+    "C:/Windows/Fonts/arialbd.ttf",   # fallback com mais peso
 ]
 
 # Espaçamento entre linhas (fração do tamanho da fonte). Menor = linhas mais juntas.
@@ -175,11 +178,13 @@ def _fit_text(draw, text, font_path, max_size, min_size, max_width, max_height):
 
 
 # Faixa vertical (fração da altura) onde o bloco de texto é centralizado, por papel.
-_ANCHOR = {"title": 0.50, "point": 0.50, "cta": 0.50}
+_ANCHOR = {"title": 0.50, "point": 0.50, "engagement": 0.50, "cta": 0.50}
 _SIZE_KEYS = {
-    "title": ("title_max_size", "title_min_size", 96, 46),
-    "point": ("point_max_size", "point_min_size", 84, 40),
-    "cta": ("cta_max_size", "cta_min_size", 88, 42),
+    "title": ("title_max_size", "title_min_size", 84, 48),
+    "point": ("point_max_size", "point_min_size", 78, 44),
+    "engagement": ("engagement_max_size", "engagement_min_size", 70, 42),
+    "bonus": ("bonus_max_size", "bonus_min_size", 70, 42),
+    "cta": ("cta_max_size", "cta_min_size", 76, 44),
 }
 
 
@@ -190,8 +195,12 @@ def draw_text(base: Image.Image, text: str, settings: dict, role: str = "point")
     tcfg = settings.get("text", {})
     fcfg = settings.get("fonts", {})
     W, H = base.size
-    margin = int(tcfg.get("margin", 90))
-    max_width = W - 2 * margin
+    # Margens iguais mantêm o bloco no centro real da tela. Se o operador
+    # quiser uma zona segura diferente, ela pode ser configurada explicitamente
+    # nos dois lados, sem reintroduzir o deslocamento para a esquerda.
+    margin_left = int(tcfg.get("margin", 120))
+    margin_right = int(tcfg.get("right_margin", margin_left))
+    text_width = max(1, W - margin_left - margin_right)
 
     font_path = resolve_font_path(fcfg.get(role) or fcfg.get("hook", "auto"))
     kmax, kmin, dmax, dmin = _SIZE_KEYS.get(role, _SIZE_KEYS["point"])
@@ -200,7 +209,7 @@ def draw_text(base: Image.Image, text: str, settings: dict, role: str = "point")
 
     draw = ImageDraw.Draw(base)
     font, lines, line_h = _fit_text(
-        draw, text, font_path, max_size, min_size, max_width, int(H * 0.7)
+        draw, text, font_path, max_size, min_size, text_width, int(H * 0.7)
     )
     block_h = line_h * len(lines)
     anchor = _ANCHOR.get(role, 0.5)
@@ -215,7 +224,7 @@ def draw_text(base: Image.Image, text: str, settings: dict, role: str = "point")
     y = block_top
     for ln in lines:
         tw = draw.textlength(ln, font=font)
-        x = (W - tw) // 2
+        x = margin_left + (text_width - tw) // 2
         # Sombra deslocada suave (dá leitura em imagem escura).
         draw.text((x + off, y + off), ln, font=font, fill=shadow)
         # Texto com contorno fino (garante leitura em imagem clara).
@@ -246,18 +255,34 @@ def render_replica(
     cta: str | None,
     settings: dict,
     out_dir: Path,
+    bonus_after: int | None = None,
+    bonus: str | None = None,
+    include_title: bool = True,
+    engagement_hook: str | None = None,
+    engagement_kind: str | None = None,
+    engagement_after: int = 2,
 ) -> list[str]:
-    """Renderiza: capa (título) + 1 slide por item numerado + slide de CTA.
+    """Renderiza capa + conteúdo + hook de engajamento + CTA.
 
-    O CTA é opcional: com `cta` vazio o post termina no último item (é assim que
-    muita referência funciona). Requer len(image_paths) == len(points) + 1, mais
-    1 se houver CTA."""
+    ``engagement_hook`` entra depois de ``engagement_after`` itens, por padrão
+    no quarto slide (capa + dois itens + hook). ``bonus``/``bonus_after`` são
+    mantidos para consumidores antigos; quando o hook novo existe, o bônus
+    legado não é duplicado.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     filenames: list[str] = []
 
-    slides: list[tuple[str, str]] = [(title, "title")]
+    slides: list[tuple[str, str]] = []
+    if include_title:
+        slides.append((title, "title"))
     for i, pt in enumerate(points, start=1):
         slides.append((f"{i}. {pt}", "point"))
+        if engagement_hook and engagement_after == i:
+            slides.append((engagement_hook, "engagement"))
+        elif not engagement_hook and bonus and bonus_after == i:
+            slides.append((bonus, "bonus"))
+    if engagement_hook is None and bonus and bonus_after is None:
+        slides.append((bonus, "bonus"))
     if cta:
         slides.append((cta, "cta"))
 
